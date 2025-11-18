@@ -1,0 +1,308 @@
+<div class="row" style="margin-top: 10vh">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                <img src="../../../../assets/img/button-close.svg">
+            </button>
+            <h4 class="modal-title" ng-if="edit.item.formTitle == 'Edit'">Edit Product</h4>
+            <h4 class="modal-title" ng-if="edit.item.formTitle != 'Edit'">Add New Product</h4>
+        </div>
+        <!-- <div style="min-height: 50px;">
+            <a ng-click="edit.catalogUpload()" class="btn btn-primary detailsBtn topBtn imgs-btn-color" style="float: right; margin: 0px 40px 15px 0px;">Add Product from Catalogue</a>
+        </div> -->
+        <div class="imgs-buttons" style="margin-bottom: 0px;">
+
+            <!--<a href="#" ng-click="edit.customUploadSection()" class="btn btn-primary detailsBtn topBtn imgs-btn-color">Add Image From Device</a><br /><br />-->
+            <form name="productForm" class="form-horizontal" enctype="multipart/form-data" ng-submit="edit.addEditProduct()">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+
+                            <div class="layout-container" ng-class="!edit.image_source && !edit.item.image[0] ? 'layout-container hide-layout' : 'layout-container'">
+                                <div class="file-upload image-layout">
+                                    <label for="upload1" class="file-upload__label">
+                                        <div class="image-preview" ng-click="edit.productImagePopup()">
+                                            <div class="images-parent">
+                                                <div class="images-child" ng-if="!edit.image_source && !edit.item.image[0]">
+                                                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                                                    <p>Product image</p>
+                                                    <P style="font-size: 12px;margin-top: -23px;">144w * 165h
+                                                        recommended
+                                                        size</P>
+                                                    <P style="font-size: 12px;margin-top: -30px;"> (Click to Add from
+                                                        Device) </P>
+                                                </div>
+                                                <div class="images-child" ng-if="edit.image_source">
+                                                    <img class="preview-img" ng-src="{{edit.image_source}}">
+                                                </div>
+                                                <div class="images-child" ng-if="edit.item.image[0] && !edit.image_source">
+                                                    <img class="preview-img" ng-src="{{edit.item.image[0]}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <input id="upload1" onchange="angular.element(this).scope().showProductImagePreview(this,1);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                </div>
+
+                                <div class="file-upload image-layout" style="float: right;">
+                                    <label for="upload2" class="file-upload__label">
+                                        <div class="image-preview" ng-click="edit.productImagePopup1()">
+                                            <div class="images-parent">
+                                                <div class="images-child" ng-if="!edit.image_source1 && !edit.item.image[1]">
+                                                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                                                    <p>Product image</p>
+                                                    <P style="font-size: 12px;margin-top: -23px;">144w * 165h
+                                                        recommended
+                                                        size</P>
+                                                    <P style="font-size: 12px;margin-top: -30px;"> (Click to Add from
+                                                        Device) </P>
+                                                </div>
+                                                <div class="images-child" ng-if="edit.image_source1">
+                                                    <img class="preview-img" ng-src="{{edit.image_source1}}">
+                                                </div>
+                                                <div class="images-child" ng-if="edit.item.image[1] && !edit.image_source1">
+                                                    <img class="preview-img" ng-src="{{edit.item.image[1]}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <input id="upload2" onchange="angular.element(this).scope().showProductImagePreview(this,2);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                </div>
+                            </div>
+
+                            <div class="layout-container" ng-class="!edit.image_source && !edit.item.image[0] ? 'layout-container hide-layout' : 'layout-container'">
+                                <div class="file-upload image-layout">
+                                    <label for="upload3" class="file-upload__label">
+                                        <div class="image-preview" ng-click="edit.productImagePopup()">
+                                            <div class="images-parent">
+                                                <div class="images-child" ng-if="!edit.image_source2 && !edit.item.image[2]">
+                                                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                                                    <p>Product image</p>
+                                                    <P style="font-size: 12px;margin-top: -23px;">144w * 165h
+                                                        recommended
+                                                        size</P>
+                                                    <P style="font-size: 12px;margin-top: -30px;"> (Click to Add from
+                                                        Device) </P>
+                                                </div>
+                                                <div class="images-child" ng-if="edit.image_source2">
+                                                    <img class="preview-img" ng-src="{{edit.image_source2}}">
+                                                </div>
+                                                <div class="images-child" ng-if="edit.item.image[2] && !edit.image_source2">
+                                                    <img class="preview-img" ng-src="{{edit.item.image[2]}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <input id="upload3" onchange="angular.element(this).scope().showProductImagePreview(this,3);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                </div>
+
+                                <div class="file-upload image-layout" style="float: right;">
+                                    <label for="upload4" class="file-upload__label">
+                                        <div class="image-preview" ng-click="edit.productImagePopup()">
+                                            <div class="images-parent">
+                                                <div class="images-child" ng-if="!edit.image_source3 && !edit.item.image[3]">
+                                                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                                                    <p>Product image</p>
+                                                    <P style="font-size: 12px;margin-top: -23px;">144w * 165h
+                                                        recommended
+                                                        size</P>
+                                                    <P style="font-size: 12px;margin-top: -30px;"> (Click to Add from
+                                                        Device) </P>
+                                                </div>
+                                                <div class="images-child" ng-if="edit.image_source3">
+                                                    <img class="preview-img" ng-src="{{edit.image_source3}}">
+                                                </div>
+                                                <div class="images-child" ng-if="edit.item.image[3] && !edit.image_source3">
+                                                    <img class="preview-img" ng-src="{{edit.item.image[3]}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <input id="upload4" onchange="angular.element(this).scope().showProductImagePreview(this,4);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                </div>
+                            </div>
+
+                            <div class="layout-fields">
+                                <div class="form-fields">
+                                    <md-input-container class="margin-top-32 static-eng">
+                                        <label>Product Name</label>
+                                        <input type="text" id="category" auto-translate-ar="" name="category" ng-model="edit.item.name" required autofocus>
+                                        <!-- <div ng-messages="productForm.$error.required"> -->
+                                        <div ng-if="edit.item.name == '' || edit.item.name == undefined">
+                                            <p class="error required-en" ng-message="required">This field is required.
+                                            </p>
+                                        </div>
+                                    </md-input-container>
+                                    <md-input-container class="material-margin-top">
+                                        <label>Add Description</label>
+                                        <textarea ng-model="edit.item.description" required></textarea>
+                                        <div ng-if="edit.item.description == '' || edit.item.description == undefined">
+                                            <p class="error" ng-message="required">This field is required</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                            </div>
+                            <div class="layout-fields">
+                                <div class="form_fields">
+                                    <md-input-container class="material-margin-top rtl-unit-margin ltr-unit-margin">
+                                        <label>Units</label>
+                                        <md-select ng-model="edit.item.popUnit" class="direction-ltr" required>
+                                            <md-option ng-repeat="unit in edit.item.units" ng-value="unit">
+                                                {{unit}}
+                                            </md-option>
+                                        </md-select>
+                                        <div ng-if="edit.item.popUnit == '' || edit.item.popUnit == undefined">
+                                            <p class="error required-en" ng-message="required">This field is required.
+                                            </p>
+                                        </div>
+                                    </md-input-container>
+                                    <md-input-container class="material-margin-15">
+                                        <label class="product-arabic">Unit Quantity</label>
+                                        <input type="text" id="quantity" name="quantity" number-mask="" ng-model="edit.item.quantityInUnit" required autofocus>
+                                        <div ng-if="edit.item.quantityInUnit == '' || edit.item.quantityInUnit == undefined">
+                                            <p class="error" ng-message="required">This field is required</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="form_fields">
+                                    <md-input-container class="material-margin-top rtl-unit-margin ltr-unit-margin">
+                                        <label>Category</label>
+
+                                        <md-select required ng-model="edit.item.category._id">
+                                            <md-select-header layout="column" class="demo-select-header">
+                                                <md-input-container id="input-md-select-header">
+                                                    <input ng-model="edit.item.searchTerm" type="text" placeholder="Search..." ng-change="edit.changeView()" />
+                                                </md-input-container>
+                                            </md-select-header>
+                                            <!-- <md-select ng-model="edit.item.category" required> -->
+                                            <md-optgroup>
+                                                <md-option ng-repeat="category in (edit.tempArray && edit.tempArray.length > 0 ? edit.tempArray : edit.item.categories)" ng-value="category._id">
+                                                    {{category.name}}
+                                                </md-option>
+                                            </md-optgroup>
+                                        </md-select>
+                                        <div ng-if="edit.item.categories == '' || edit.item.categories == undefined">
+                                            <p class="error required-en" ng-message="required">This field is
+                                                required.</p>
+                                        </div>
+                                    </md-input-container>
+
+
+                                    <md-input-container class="material-margin-15">
+                                        <label class="product-arabic">Available Stock</label>
+                                        <input type="text" id="stockAvailable" name="stockAvailable" number-mask="" ng-model="edit.item.stockAvailable" required autofocus>
+                                        <div ng-if="edit.item.stockAvailable == '' || edit.item.stockAvailable == undefined">
+                                            <p class="error" ng-message="required">This field is required</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+
+                                <div class="form_fields">
+                                    <md-input-container class="margin-top-price">
+                                        <label class="product-arabic">Price</label>
+                                        <input type="text" id="price" number-mask="" name="price" ng-model="edit.item.price" required autofocus>
+                                        <div ng-if="edit.item.price == '' || edit.item.price == undefined">
+                                            <p class="error" ng-message="required">This field is required</p>
+                                        </div>
+                                    </md-input-container>
+                                    <md-input-container class="margin-top-price">
+                                        <label class="product-arabic">Discounted Price (Optional)</label>
+                                        <input type="text" id="discountedPrice" name="discountedPrice" number-mask="" ng-model="edit.item.discountedPrice" autofocus>
+                                        <div ng-show="edit.priceMessage">
+                                            <p class="error" ng-message="required">Discounted price must be less than actual price.
+                                            </p>
+                                        </div>
+                                        <!--<div ng-messages="productForm.$error.required">
+                        <p class="error" ng-message="required">This field is required</p>
+                      </div>-->
+                                    </md-input-container>
+                                </div>
+
+                                <md-input-container class="material-margin-top promotion-font">
+                                    <label>Promotion</label>
+                                    <md-select ng-model="edit.item.promotionId">
+                                        <md-option ng-repeat="promotion in edit.item.promotions" ng-value="promotion._id">
+                                            {{promotion.label}}
+                                        </md-option>
+                                    </md-select>
+                                    <!--<div ng-messages="productForm.$error.required">
+                      <p class="error" ng-message="required">This field is required.</p>
+                    </div>-->
+                                </md-input-container>
+
+                                <md-input-container class="md-check-box material-margin-15">
+                                    <md-checkbox ng-model="edit.item.isAgeRestricted" class="age-restriction">
+                                        Is Age Restricted
+                                    </md-checkbox>
+                                </md-input-container>
+
+                                <div class="form_fields">
+                                    <fieldset ng-repeat="product in edit.sideOptions track by $index" class="custom-options">
+                                        <md-input-container class="material-margin-15 options-margin">
+                                            <label>Category Title for Options</label>
+                                            <input type="text" name="productTitle" ng-model="product.title" required>
+                                            <div ng-if="product.title == '' || product.title == undefined">
+                                                <p class="error" ng-message="required">This field is required</p>
+                                            </div>
+                                        </md-input-container>
+                                        <md-input-container class="material-margin-top ltr-unit-margin">
+                                            <label>User Can Select</label>
+                                            <md-select ng-model="product.select" required>
+                                                <md-option ng-repeat="option in edit.options" ng-value="option.id">
+                                                    {{option.value}}
+                                                </md-option>
+                                            </md-select>
+                                            <div ng-if="product.select == '' || product.select == undefined">
+                                                <p class="error required-en" ng-message="required">This field is required.
+                                                </p>
+                                            </div>
+                                        </md-input-container>
+                                        <img class="remove-product cancel-product" ng-click="removeProduct($index)" src="../../../../assets/img/button-form-cancel.svg">
+
+                                        <div class="option-added">
+                                            <fieldset ng-repeat="(key, option) in product.options track by $index" class="option-row">
+                                                <md-input-container class="md-check-box">
+                                                    <md-checkbox ng-model="option.isArchive">
+                                                        <div class="checkbox-label subcategory-label"><span></span>
+                                                        </div>
+                                                    </md-checkbox>
+                                                </md-input-container>
+                                                <md-input-container class="product-option category-options-product">
+                                                    <label>Option {{key+1}}</label>
+                                                    <input type="text" name="optionName" ng-model="option.option" required>
+                                                    <div ng-if="option.option == '' || option.option == undefined">
+                                                        <p class="error" ng-message="required">This field is required
+                                                        </p>
+                                                    </div>
+                                                </md-input-container>
+                                                <md-input-container class="product-option">
+                                                    <label>Price (Optional)</label>
+                                                    <input type="text" number-masking="" name="optionPrice" ng-model="option.price">
+                                                </md-input-container>
+                                                <img class="remove-product" ng-if="!$last" ng-click="removeOption(product.options, $index)" src="../../../../assets/img/button-form-remove.svg">
+                                                <img class="remove-product" ng-if="$last" ng-click="addNewOption(product.options)" src="../../../../assets/img/button-form-add.svg">
+                                            </fieldset>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer paddin-bottom-20" ng-if="edit.item.formTitle == 'Edit'">
+                    <a href="#" ng-click="addNewProduct()" class="btn popupBtn white">Add Custom Options</a>
+                </div>
+                <div class="modal-footer edit-form" ng-if="edit.item.formTitle == 'Edit'">
+                    <button type="button" ng-click="edit.deleteProduct(edit.item._id)" class="btn popupBtn delete">
+                        Delete
+                    </button>
+                    <button formnovalidate type="submit" ng-disabled="productForm.$invalid" class="btn popupBtn margin-left-0">Save</button>
+                </div>
+                <div class="modal-footer" ng-if="edit.item.formTitle != 'Edit'">
+                    <a href="#" ng-click="addNewProduct()" class="btn popupBtn white">Add Custom Options</a>
+                    <button formnovalidate type="submit" ng-disabled="productForm.$invalid" class="btn popupBtn margin-left-0">Save</button>
+                </div>
+            </form>
+        </div>
+
+    </div>

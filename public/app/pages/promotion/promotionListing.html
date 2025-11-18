@@ -1,0 +1,99 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <span class="buttons page-top-btn">
+                <a ng-click="ctg.editPromotionListing(item, 'add')" class="btn btn-primary detailsBtn topBtn">Add Promotion</a><br/><br/>
+            </span>
+            <div ba-panel ba-panel-title="Promotions" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="ctg.promotions" st-pipe="ctg.getPromotions">
+                        <thead>
+                        <tr>
+                            <th colspan="5" class="padding-l-r-0">
+                                <ul class="tab-filters pull-left padding-l-r-0">
+                                    <li ng-click="ctg.filterListings('0')" ng-class= "{'active' : ctg.promoListingStatus == '0'}"><span>Pending</span></li>
+                                    <li ng-click="ctg.filterListings('1')" ng-class= "{'active' : ctg.promoListingStatus == '1'}"><span>Accepted</span></li>
+                                    <li ng-click="ctg.filterListings('2')" ng-class= "{'active' : ctg.promoListingStatus == '2'}"><span>Rejected</span></li>
+                                    <li ng-click="ctg.filterListings('3')" ng-class= "{'active' : ctg.promoListingStatus == '3'}"><span>Expired</span></li>
+                                    <li ng-click="ctg.filterListings('4')" ng-class= "{'active' : ctg.promoListingStatus == '4'}"><span>Archived</span></li>
+                                </ul>
+                            </th>
+                            <th colspan="1" class="show-entry pull-right padding-l-r-0">
+                                <span ng-if="ctg.promotions.length > 0" class="text-contact showOrders1 padding-top-80">Show Entries</span>
+                                <select ng-if="ctg.promotions.length > 0" st-search="ae" st-input-event="change" class="input-sm showOrders" ng-model="ctg.show">
+                                    <option value="">10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                    <option value="40">40</option>
+                                    <option value="50">50</option>
+                                </select>
+                                <input st-search="" ng-model="ctg.search" placeholder="Search here..." class="input-sm form-control searchText" type="search" maxlength="20"/>
+                            </th>
+                        </tr>
+                        <tr ng-if="ctg.promotions.length > 0" class="black-muted-bg" style="background: transparent">
+                            <th>Promotion Label</th>
+                            <th>Promotion Expiry</th>
+                            <th>Status</th>
+                            <th>Discount Percent</th>
+                            <th>Image</th>
+                            <th ng-if="ctg.promoListingStatus === 1">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr ng-repeat="item in ctg.promotions track by $index">
+                            <td>{{item.label || 'N/A'}}</td>
+                            <td>{{item.endDate * 1000 | date: 'MMM d, y'}}</td>
+                            <td class="alignCenter">
+                                <span class="badge badge-success-custom" ng-if="item.status === 0">
+                                    Pending
+                                </span>
+                                <span class="badge badge-success-custom" ng-if="item.status === 1">
+                                    Accepted
+                                </span>
+                                <span class="badge badge-success-custom" ng-if="item.status === 2">
+                                    Rejected
+                                </span>
+                                <span class="badge badge-success-custom" ng-if="item.status === 3">
+                                    Expired
+                                </span>
+                                <span class="badge badge-success-custom" ng-if="item.status === 4">
+                                    Archived
+                                </span>
+                            </td>
+                            <td>{{item.discountPercentage || '0'}}</td>
+                            <td><img class="category-img" src="{{item.image}}" /></td>
+                            <td ng-if="ctg.promoListingStatus === 1">
+                                <span class="buttons">
+                                    <a ng-click="ctg.deletePromotionListing(item, 'edit')" class="btn btn-primary detailsBtn black">Archive</a><br/><br/>
+                                </span>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <div ng-show="ctg.noRecordFound" class="text-center no-data-found">
+                            <div>
+                                <p class="last-child">No Record Found.</p>
+                            </div>
+                        </div>
+                        <tfoot>
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                <div class="pages-count">Showing {{ctg.showingCurrentEntries}} to {{ctg.showingTotalEntries}} of {{ctg.totalRecords}} entries </div>
+                            </td>
+                            <td colspan="3" class="text-center">
+                                <div st-pagination="" st-items-by-page="ctg.itemsPerPage" st-template="../app/pages/pagination.html"></div>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <div ng-show="ctg.noDataFound && ctg.search == ''" class="text-center no-data-found">
+                        <div>
+                            <p>You haven't added any promotion</p>
+                            <p class="last-child">Please add promotion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

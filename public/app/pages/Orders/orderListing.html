@@ -1,0 +1,70 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="Orders" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="ctg.orders" st-pipe="ctg.getOrders">
+                        <thead>
+                            <tr>
+                                <th colspan="4">
+                                    <ul class="tab-filters extra-filters">
+                                        <li ng-click="ctg.filterListings('all')" ng-class="{'active' : ctg.orderListingStatus == 'all'}"><span>All</span></li>
+                                        <li ng-click="ctg.filterListings('1')" ng-class="{'active' : ctg.orderListingStatus == '1'}"><span>Pending</span><span>({{ctg.ordersCount.pending}})</span></li>
+                                        <li ng-click="ctg.filterListings('2')" ng-class="{'active' : ctg.orderListingStatus == '2'}"><span>In Preparation</span><span>({{ctg.ordersCount.inPreparation}})</span></li>
+                                        <li ng-click="ctg.filterListings('3')" ng-class="{'active' : ctg.orderListingStatus == '3'}"><span>Ready for Pickup</span><span>({{ctg.ordersCount.readyForPickUp}})</span></li>
+                                        <li ng-click="ctg.filterListings('inProgress')" ng-class="{'active' : ctg.orderListingStatus == 'inProgress'}"><span>In Progress</span><span>({{ctg.ordersCount.inProgress}})</span></li>
+                                        <li ng-click="ctg.filterListings('7')" ng-class="{'active' : ctg.orderListingStatus == '7'}"><span>Completed</span><span>({{ctg.ordersCount.delivered}})</span></li>
+                                        <li ng-click="ctg.filterListings('cancelled')" ng-class="{'active' : ctg.orderListingStatus == 'cancelled'}"><span>Cancelled</span><span>({{ctg.ordersCount.cancelled}})</span></li>
+                                    </ul>
+                                </th>
+                                <th colspan="1" class="show-entry">
+                                    <span ng-if="ctg.orders.length > 0" class="text-contact showOrders1">Show Entries</span>
+                                    <select ng-if="ctg.orders.length > 0" st-search="ae" st-input-event="change" class="input-sm showOrders" ng-model="ctg.show">
+                                    <option value="">10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                    <option value="40">40</option>
+                                    <option value="50">50</option>
+                                </select>
+                                </th>
+                            </tr>
+                            <tr ng-if="ctg.orders.length > 0" class="black-muted-bg" style="background: transparent">
+                                <th>Order Id</th>
+                                <th>Status</th>
+                                <th>Paid Amount</th>
+                                <th>Driver</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in ctg.orders track by $index">
+                                <td>{{item.orderId || 'N/A'}}</td>
+                                <td>{{item.statusText || 'N/A'}}</td>
+                                <td>RS{{(item.totalAmount | number:2) || 0}}</td>
+                                <td>{{item.rider || 'N/A'}}</td>
+                                <td class="cursor" ng-click="ctg.getDetails(item)">Details ></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" class="text-center">
+                                    <div class="pages-count">Showing {{ctg.showingCurrentEntries}} to {{ctg.showingTotalEntries}} of {{ctg.totalRecords}} entries </div>
+                                </td>
+                                <td colspan="3" class="text-center">
+                                    <div st-pagination="" st-items-by-page="ctg.itemsPerPage" st-template="../app/pages/pagination.html"></div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div ng-show="ctg.noDataFound" class="text-center no-data-found">
+                        <div>
+                            <p>You haven't received any order yet</p>
+                            <p class="last-child">Please wait for new orders</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

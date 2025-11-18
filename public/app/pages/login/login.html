@@ -1,0 +1,59 @@
+<div class="container-fluid no-padding">
+    <div class="row home-page-row">
+        <div class="col-lg-8 col-md-6 left-section-img">
+            <div class="home-left-section">
+                <img class="home-logo" src="/assets/img/output-onlinepngtools.png">
+                <div class="on-demand-slogan" style="text-align: center;">
+                    <div class="heading">Reach more customers</div>
+                    <div class="heading-bold">with <span>MyInfinityBasket.</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-md-6 height-right-section">
+            <div class="home-right-section">
+                <div class="login-content login-logo">
+                    <h1><img src="https://infinitystaging.s3.me-south-1.amazonaws.com/app_icon.png" style="height: 200px !important; width: 200px !important;"></h1>
+                    <div class="form-content-home">
+                        <div class="login-form">
+                            <form class="form-horizontal" name="login.loginForm" ng-submit="login.login(login.signInUser);">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <md-input-container>
+                                            <label>Email Address</label>
+                                            <input type="email" id="email" name="email" placeholder="Email Address" ng-model="login.signInUser.email" required autofocus>
+                                        </md-input-container>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <md-input-container>
+                                            <label>Password</label>
+                                            <input type="password" id="password" placeholder="Password" name="password" ng-model="login.signInUser.password" required>
+                                        </md-input-container>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-lg-12 col-sm-12">
+                                        <div class="button-wrapper">
+                                            <button type="submit" class="btn-form-cta">Log In</button>
+                                        </div>
+                                        <div class="button-wrapper">
+                                            <a ui-sref="forgot" class="form-anchor">Forgot Password?</a>
+                                        </div>
+                                        <div class="button-wrapper">
+                                            <a ui-sref="signup" class="form-anchor" style="color: #042E21; font-size: 22px;">Become a Vendor</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="term-conditions">
+                <a style="margin-right: 35px;" href="https://stagingweb.myinfinitybasket.com/terms-and-condition" target="_blank">Terms & conditions</a>
+                <a href="https://stagingweb.myinfinitybasket.com/privacy" target="_blank">Privacy policy</a>
+            </div>
+        </div>
+    </div>
+</div>

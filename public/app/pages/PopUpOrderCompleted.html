@@ -1,0 +1,73 @@
+<style>
+    /* input[type=checkbox].css-checkbox {
+        display: none;
+    }
+
+    .css-label {
+        display: flex;
+        width: 205px;
+        height: 200px;
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    input[type=checkbox].css-checkbox:checked+label.css-label {
+        background-position: 0 0;
+        border: 3px solid #2FBCDF;
+    }
+
+    .modal-dialog {
+        overflow-y: initial !important;
+    }
+
+    .modal-body-style {
+        height: 500px;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        padding: 40px !important;
+    }
+
+    .error-msg {
+        margin-left: 138px;
+    }
+
+    #error-text {
+        color: red;
+    } */
+    .modal-backdrop {
+        background-color: #04402d;
+    }
+</style>
+
+<div class="row" style="margin-top: 10vh" ng-controller="ParentController">
+    <div class="modal-content" id="reject-model">
+        <form name="productForm" class="form-horizontal" enctype="multipart/form-data">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title">Order Completed</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <div class="layout-container" style="height: 100px;">
+                            <!-- <textarea class="form-control" rows="5" id="rejectedReason" name="rejectedReason"
+                                ng-model="data.rejectedReason" placeholder="Please enter rejected reason."
+                                required></textarea>
+                            <div ng-messages="productForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div> -->
+                            <img src="https://afroqliqstaging.s3.eu-west-2.amazonaws.com/sounds/new-alert-image.PNG"
+                                style="height: 50px; width: 50px;align-items: center;text-align: center;margin-left: 250px;">
+                            <h4 style="text-align: center;margin-top: 5px;color: #04402d;">{{ count }} Driver has delivered the order</h4>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

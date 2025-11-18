@@ -1,0 +1,39 @@
+<li class="item-recent-activity" style="cursor: pointer;" ng-repeat="activity in activities">
+    <a ng-click="goToOrder(activity)">
+        <div class="pull-right" ng-if="!activity.isAdminSendedNotification">
+
+            <!--* 0 - temp Order
+            * 1 - Open
+            * 2 - Accepted By Merchant
+            * 3 - Ready for Pickup
+            * 4 - Accepted by Rider
+            * 5 - In-Progress
+            * 6 - Delivered
+            * 7 - Completed
+            * 8 - Cancelled by user
+            * 9 - Cancelled by SP
+            * 10 - Cancelled by Merchant-->
+
+            <p><b>{{activity.user}}</b></p>
+            <span ng-if="activity.orderStatus == 1">placed an order</span>
+            <span ng-if="activity.orderStatus == 2">order has been accepted</span>
+            <span ng-if="activity.orderStatus == 3">order is ready for pickup</span>
+            <span ng-if="activity.orderStatus == 4">order is accepted by driver</span>
+            <span ng-if="activity.orderStatus == 5">order is In-Progress</span>
+            <span ng-if="activity.orderStatus == 6">order is Delivered</span>
+            <span ng-if="activity.orderStatus == 7">order is Completed</span>
+            <span ng-if="activity.orderStatus == 8">order has been canceled by user</span>
+            <span ng-if="activity.orderStatus == 9">order has been canceled by SP</span>
+            <span ng-if="activity.orderStatus == 10">order has been canceled by Merchant</span>
+            <div class="activity-time">{{activity.time}}</div>
+        </div>
+        <div class="pull-right" ng-if="activity.isAdminSendedNotification">
+
+            <p><b>{{activity.message}}</b></p>
+            <div class="activity-time">{{activity.time}}</div>
+        </div>
+    </a>
+</li>
+<li class="no-notifications" ng-if="activities.length <= 0">
+    <p>No Recent Notification Received</p>
+</li>

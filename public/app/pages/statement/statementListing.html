@@ -1,0 +1,62 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="Monthly Statement" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="ctg.merchantStatements" st-pipe="ctg.getStatements">
+                        <thead ng-if="ctg.merchantStatements.length > 0">
+                            <tr>
+                                <th colspan="4">
+                                    <span class="text-contact showOrders1">Show entries</span>
+                                    <select st-search="ae" st-input-event="change" class="input-sm showOrders" ng-model="ctg.show">
+                                    <option value="">10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                    <option value="40">40</option>
+                                    <option value="50">50</option>
+                                </select>
+                                    <div class="total-receivable-amount">
+                                        <span>RS{{(ctg.totalReceivableAmount | number:2) + " " + ctg.currencySymbol }}</span>
+                                        <span>Payment Receivable</span>
+                                        <span>{{ctg.startDate}} - {{ctg.endDate}}</span>
+                                    </div>
+                                </th>
+                            </tr>
+                            <tr class="black-muted-bg" style="background: transparent">
+                                <th>Date</th>
+                                <th>Amount Earned</th>
+                                <th>OnDemandDelivery Charges</th>
+                                <th>Amount Received</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in ctg.merchantStatements track by $index">
+                                <td>{{item.orderDate || 'N/A'}}</td>
+                                <td>RS{{(item.amountEarned | number:2) || 0}}</td>
+                                <td>RS{{(item.appCharges | number:2) || 0}}</td>
+                                <td>RS{{(item.recievableAmount | number:2) || 0}}</td>
+                            </tr>
+                        </tbody>
+                        <div ng-show="ctg.noDataFound" class="text-center no-data-found">
+                            <div>
+                                <p>You haven't received any statements yet</p>
+                                <p class="last-child">Please wait for new statements</p>
+                            </div>
+                        </div>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" class="text-center">
+                                    <div class="pages-count">Showing {{ctg.showingCurrentEntries}} to {{ctg.showingTotalEntries}} of {{ctg.totalRecords}} entries </div>
+                                </td>
+                                <td colspan="2" class="text-center">
+                                    <div st-pagination="" st-items-by-page="ctg.itemsPerPage" st-template="../app/pages/pagination.html"></div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-offset-3 col-sm-offset-3 col-md-6 col-sm-12 col-xs-12 responsive-signup">
+            <div class="login-content signup-content">
+                <h1 class="margin-bottom"><strong>Become a Vendor</strong></h1>
+
+                <div class="form-content custom-content-form">
+                    <div class="login-form">
+                        <form class="form-horizontal" name="signupForm" ng-submit="signup.signupMerchant(signup.signupUser);">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <div class="signup-upload">
+                                        <div class="file-upload">
+                                            <label for="upload-logo" class="file-upload__label">
+                                                <div class="image-preview">
+                                                    <div class="images-parent">
+                                                        <div class="images-child"
+                                                            ng-if="!signup.logo_image_source && !signup.item.logoImage">
+                                                            <img style="width: 80px; margin-top: 35px"
+                                                                src="../../../../assets/img/icon-upload-image.svg">
+                                                            <p>Upload Logo</p>
+                                                            <P style="font-size: 12px;margin-top: -15px;">375w * 260h
+                                                                recommended size</P>
+                                                        </div>
+                                                        <div class="images-child" ng-if="signup.logo_image_source">
+                                                            <img class="preview-img"
+                                                                ng-src="{{signup.logo_image_source}}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                            <input id="upload-logo" onchange="angular.element(this).scope().showSettingImagePreview(this, 2);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                        </div>
+
+                                        <div class="file-upload">
+                                            <label for="upload" class="file-upload__label">
+                                                <div class="image-preview">
+                                                    <div class="images-parent">
+                                                        <div class="images-child"
+                                                            ng-if="!signup.image_source && !signup.item.storeImage">
+                                                            <img style="width: 80px; margin-top: 35px"
+                                                                src="../../../../assets/img/icon-upload-image.svg">
+                                                            <p>Upload Banner Image</p>
+                                                            <P style="font-size: 12px;margin-top: -15px;">375w * 260h
+                                                                recommended size</P>
+                                                        </div>
+                                                        <div class="images-child" ng-if="signup.image_source">
+                                                            <img class="preview-img" ng-src="{{signup.image_source}}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                            <input id="upload" onchange="angular.element(this).scope().showSettingImagePreview(this, 1);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Enter Business Name</label>
+                                        <input type="text" id="businessName" ng-click="signup.fieldClickedMethod(1);" name="name" ng-model="signup.signupUser.name" maxlength="20" required>
+                                        <!-- <div ng-if="signupForm.$error.required"> -->
+                                        <div ng-if="signup.fieldClicked.name && signup.signupUser.name == '' || signup.signupUser.name == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>First Name (As shown on government approved ID)</label>
+                                        <input type="text" id="firstName" name="firstName" ng-click="signup.fieldClickedMethod(2);" ng-model="signup.signupUser.firstName" maxlength="10" required>
+                                        <div ng-if="(signup.fieldClicked.firstName) && (signup.signupUser.firstName == '' || signup.signupUser.firstName == undefined)">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Last Name (As shown on government approved ID)</label>
+                                        <input type="text" id="lastName" name="lastName" ng-click="signup.fieldClickedMethod(3);" ng-model="signup.signupUser.lastName" maxlength="10" required>
+                                        <div ng-if="(signup.fieldClicked.lastName) && (signup.signupUser.lastName == '' || signup.signupUser.lastName == undefined)">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <!-- <div class="col-sm-12">
+                                    <md-input-container class="md-select-custom margin-top-0">
+                                        <label>Business Type</label>
+                                        <md-select ng-if="signup.businessType" ng-model="signup.signupUser.merchantTypeId" required>
+                                            <md-option ng-repeat="business in signup.businessType" ng-value="business._id">
+                                                {{business.name}}
+                                            </md-option>
+                                        </md-select>
+                                        <div ng-if="signup.signupUser.merchantTypeId == '' || signup.signupUser.merchantTypeId == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div> -->
+                                <!-- <div class="col-sm-12">
+                                    <md-input-container class="md-select-custom">
+                                        <label>Select City</label>
+                                        <md-select ng-if="signup.businessType" ng-model="signup.signupUser.cityId"
+                                            required>
+                                            <md-option ng-repeat="city in signup.cities" ng-value="city._id">
+                                                {{city.name}}
+                                            </md-option>
+                                        </md-select>
+                                        <div ng-if="signup.signupUser.cityId == '' || signup.signupUser.cityId == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div> -->
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        
+                                        <label>Phone Number</label>
+                                        <input type="text" id="phoneNumber" name="email" ng-click="signup.fieldClickedMethod(4);" number-mask="" ng-model="signup.signupUser.phoneNumber" required autofocus>
+                                        <div ng-if="signup.fieldClicked.phoneNumber && signup.signupUser.phoneNumber == '' || signup.signupUser.phoneNumber == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Email Address</label>
+                                        <input type="email" id="email" name="email" ng-click="signup.fieldClickedMethod(5);" ng-model="signup.signupUser.email" required>
+                                        <div ng-if="signup.fieldClicked.email && signup.signupUser.email == '' || signup.signupUser.email == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Password</label>
+                                        <input type="password" id="password" name="password" ng-click="signup.fieldClickedMethod(6);" ng-model="signup.signupUser.password" required>
+                                        <div ng-if="signup.fieldClicked.password && signup.signupUser.password == '' || signup.signupUser.password == undefined">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Confirm Password</label>
+                                        <input type="password" id="cpassword" name="password" ng-click="signup.fieldClickedMethod(7);" ng-model="signup.signupUser.cpassword" required>
+                                        <div ng-if="(signup.fieldClicked.conPassword) && (signup.signupUser.cpassword == '' || signup.signupUser.cpassword == undefined)">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                        <div ng-show="signup.isPasswordError == true">
+                                            <p class="error" ng-message="required">{{signup.misMatchText}}</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <!-- <div class="col-sm-12"> -->
+                                <!-- <md-content> -->
+                                <!-- <md-datepicker ng-model="signup.signupUser.myDate" md-placeholder="Enter date of Birth" style="position: relative;display: block;padding-bottom: 20px; padding-top: 25px;" required>
+                                    </md-datepicker>
+                                    <div ng-show="signupForm.$error.required">
+                                        <p class="error" ng-message="required">{{signup.misMatchText}}</p>
+                                    </div>
+                                </div> -->
+                                <div class="col-sm-12">
+                                    <md-input-container class="material-margin-top" style="margin-left: -80px;">
+                                        <md-checkbox class="" id="termsAndCondition" name="terms" ng-model="signup.signupUser.termsAndCondition" required>
+                                            <span style="margin-left: 10px;">
+                                                signing up, you agree to <a href="https://stagingweb.myinfinitybasket.com/terms-and-condition" style="margin-right: 5px;margin-left: 5px;">Terms & Condition</a> and <a href="https://stagingweb.myinfinitybasket.com/privacy"
+                                                style="margin-right: 5px;margin-left: 5px;">Privacy Policy</a>
+                                            </span>
+                                        </md-checkbox>
+                                    </md-input-container>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-lg-12 col-sm-12">
+                                    <div class="button-wrapper">
+                                        <button ng-disabled="signupForm.$invalid || signup.serviceBusy" type="submit" class="btn-form-cta">Sign Up</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="button-wrapper">
+                        <div class="btn-two-div">
+                            <span>Already have an account? </span><a ui-sref="login" class="form-anchor">Log In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

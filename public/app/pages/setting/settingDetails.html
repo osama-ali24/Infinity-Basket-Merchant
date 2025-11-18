@@ -1,0 +1,113 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+            <em class="ion-ios-close-empty sn-link-close"></em>
+        </button>
+        <h4 class="modal-title" id="myModalLabel">{{title}}</h4>
+    </div>
+    <div class="modal-body">
+        <!-- <form name="addEditCategory">
+      <div class="form-group">
+        <input type="text" class="form-control" id="category" placeholder="Category Name" name="category" ng-model="vm.categoryName" required=false>
+        <textarea class="form-control" rows="5" id="Discription" placeholder="Category Discription" name="discription" ng-model="vm.categoryDiscription" style="margin-top: 10px;" maxlength="150"></textarea>
+
+        <div class="form-group files">
+          <input type="file" file-model="myFile" class="form-control" ng-model="vm.filename" valid-file name="image" style="margin-top: 10px;" id="image" accept=".png,.jpg,.jpeg" required=false/>
+        </div>
+      </div>
+    </form> -->
+        <h1 class="center">Order Details</h1>
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td>Order Id</td>
+                    <td>{{userDetails.orderId}}</td>
+                </tr>
+                <!-- <tr>
+          <td>Order Amount</td>
+          <td>{{userDetails.orderAmount}}</td>
+        </tr> -->
+                <tr>
+                    <td>Order Note</td>
+                    <td>{{userDetails.orderNote}}</td>
+                </tr>
+                <tr>
+                    <td>Order Date</td>
+                    <td>{{userDetails.orderDate| date}}</td>
+                </tr>
+                <tr ng-if="userDetails.promoCodeUsed">
+                    <td>Promo Code Used</td>
+                    <td>{{userDetails.promoCodeUsed}}</td>
+                </tr>
+                <tr>
+                    <td>Total Price</td>
+                    <td>{{userDetails.totalAmount}}</td>
+                </tr>
+                <tr>
+                    <td>Discounted Price</td>
+                    <td>{{userDetails.discountedAmount}}</td>
+                </tr>
+                <!-- <tr>
+          <td>Payment Method</td>
+          <td>{{userDetails.paymentMethod}}</td>
+        </tr> -->
+                <tr>
+                    <td>Applied Promo Code</td>
+                    <td>{{userDetails.promoCodeApplied}}</td>
+                </tr>
+                <tr>
+                    <td>Shipping Address</td>
+                    <td>{{userDetails.shippingAddress.address}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h1 class="center prodDetails">Product Details</h1>
+        <table class="table">
+            <thead>
+                <th> Name </th>
+                <th> Quantity</th>
+                <th> Total Price </th>
+                <th> Discount Percentage </th>
+
+            </thead>
+            <tbody ng-repeat="(key, value) in userDetails.products">
+                <tr>
+                    <td>{{value.name}}</td>
+                    <td>{{value.quantity}} {{value.unit}}</td>
+                    <td>{{value.priceCount}}</td>
+                    <td>{{value.discountPercentage}} %</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h1 class="center prodDetails">Price Details</h1>
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td>Order Price</td>
+                    <td>{{userDetails.orderAmount}}</td>
+                </tr>
+                <tr>
+                    <td>Discount</td>
+                    <td>{{userDetails.discountedAmount || '0'}}</td>
+                </tr>
+                <tr>
+                    <td>Delivery Charges</td>
+                    <td>{{userDetails.deliveryCharges}}</td>
+                </tr>
+                <tr>
+                    <td>Total Price</td>
+                    <td ng-show="userDetails.discountedAmount">{{userDetails.totalAmount}}</td>
+                    <td ng-hide="userDetails.discountedAmount">{{userDetails.totalAmount}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- <div class="modal-footer">
+    <button type="button" class="btn btn-primary" ng-click="vm.addEditTask(picFile);" ng-disabled="addEditCategory.$invalid || vm.inProgress">Save
+        </button>
+  </div> -->
+</div>

@@ -1,0 +1,672 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="Settings" class="merchant-setting">
+                <div class="stars-wrapper" ng-repeat="rating in ratings">
+                    <div star-rating rating-value="rating.current" max="rating.max"></div>
+                </div>
+                <div class="setting-title">
+                    <!-- <p>Business Information</p> -->
+                    <!-- <p ng-if="ctg.item.isAccountCompleted === false" style="color: red; margin-top: -15px; font-size: 15px;">Your bank account is still restricted please complete and update your bank account information.</p> -->
+                    <!-- <p ng-if="ctg.item.isAccountCompleted === true" style="color: green; margin-top: -15px; font-size: 15px;">Your bank account information is completed and verified.</p> -->
+
+                </div>
+                <form name="settingForm" enctype="multipart/form-data" ng-submit="ctg.businessInfo(ctg.item)">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-logo" class="file-upload__label settings-upload">
+                                            Logo Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.logo_image_source && !ctg.item.logoImage">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Logo</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.logo_image_source">
+                                                        <img class="preview-img" ng-src="{{ctg.logo_image_source}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.item.logoImage && !ctg.logo_image_source">
+                                                        <img class="preview-img" ng-src="{{ctg.item.logoImage}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-logo" onchange="angular.element(this).scope().showSettingImagePreview(this, 2);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload" class="file-upload__label settings-upload">
+                                            Banner Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.image_source && !ctg.item.image">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Banner Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.image_source">
+                                                        <img class="preview-img" ng-src="{{ctg.image_source}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.item.image && !ctg.image_source">
+                                                        <img class="preview-img" ng-src="{{ctg.item.image}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload" onchange="angular.element(this).scope().showSettingImagePreview(this, 1);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3"></div>
+                            <div class="col-md-12">
+                                <div class="setting-fields-right">
+                                    <div class="layout-fields">
+                                        <div class="form_fields">
+                                            <md-input-container class="margin-top-32">
+                                                <label>Business Name</label>
+                                                <input type="text" id="business" name="business" ng-model="ctg.item.name" required>
+                                                <div ng-if="ctg.item.name == '' || ctg.item.name == undefined">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32">
+                                                <label>Email</label>
+                                                <input type="text" id="email" name="email" disabled ng-model="ctg.item.email">
+                                                <!-- <div ng-messages="settingForm.$error.required"> -->
+                                                <div ng-if="ctg.item.email == '' || ctg.item.email == undefined">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                    </div>
+                                    <div class="layout-fields">
+                                        <div class="form_fields">
+                                            <md-input-container class="margin-top-32">
+                                                <label>Phone Number</label>
+                                                <input type="text" id="phoneNumber" name="phoneNumber" ng-model="ctg.item.phoneNumber" required>
+                                                <div ng-if="ctg.item.phoneNumber == '' || ctg.item.phoneNumber == undefined">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32">
+                                                <label>Tag Line</label>
+                                                <input type="text" id="tagLine" name="tagline" ng-model="ctg.item.tagLine" required>
+                                                <div ng-if="ctg.item.tagLine == '' || ctg.item.tagLine == undefined">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <!-- <md-input-container class="margin-top-32">
+                                                <label>City</label>
+                                                <md-select ng-model="ctg.item.city" required>
+                                                    <md-option ng-repeat="city in ctg.cities" ng-value="city._id">
+                                                        {{city.name}}
+                                                    </md-option>
+                                                </md-select>
+                                                <div ng-messages="settingForm.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container> -->
+                                            <!-- <md-input-container class="margin-top-32">
+                                                <label>City</label>
+                                                <input type="text" id="cityName" name="cityName" ng-model="ctg.item.city" disabled>
+                                                <div ng-if="ctg.item.city == '' || ctg.item.city == undefined">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container> -->
+                                        </div>
+                                        <!-- <div class="layout-fields">
+                                            <div class="form_fields">
+                                                <md-input-container class="days-checkbox" style="float: none;">
+                                                    <md-checkbox ng-model="ctg.item.isAllowPreOrder" class="">Is PreOrders Allowed?
+                                                    </md-checkbox>
+                                                </md-input-container>
+
+                                                <md-input-container class="days-checkbox" style="float: none;">
+                                                    <md-checkbox ng-model="ctg.item.isMerchantClosed" class="">Is Vendor Closed?
+                                                    </md-checkbox>
+                                                </md-input-container>
+                                            </div>
+                                        </div> -->
+
+                                        <!-- <div class="form_fields"> -->
+
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layout-fields settings-map">
+                                <div class="pac-card" id="pac-card" ng-init="ctg.initMap()">
+                                    <md-input-container class="material-margin-15">
+                                        <label>Search location on map</label>
+                                        <div id="pac-container">
+                                            <input id="pac-input" type="text" ng-model="ctg.item.address" required placeholder="Search location on map">
+                                            <div ng-if="ctg.item.address == '' || ctg.item.address == undefined">
+                                                <p class="error" ng-message="required">This field is required</p>
+                                            </div>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="map_canvas" id="map"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn">
+                        <button ng-disabled="settingForm.$invalid" type="submit" class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- restaurantTiming
+            <div ba-panel ba-panel-title="" class="merchant-setting">
+                <div class="setting-title no-padding">
+                    <p>Business Timing</p>
+                </div>
+                <form name="restaurantTiming" ng-submit="ctg.restaurantTiming(ctg.restTiming)">
+                    <div class="row">
+                        <div class="col-md-12 days-timing">
+                            <span class="opening-closing">Opening/Closing Timings</span>
+                            <md-input-container class="days-checkbox">
+                                <div ng-repeat="day in ctg.restTiming.daysTiming track by $index">
+                                    <md-checkbox ng-model="day.enabled" class="">
+                                        {{day.day | capitalize}}
+                                    </md-checkbox>
+                                </div>
+                            </md-input-container>
+                        </div>
+                        <span class="opening-closing">Opening/Closing Timings</span>
+                        <div class="col-md-6">
+                            <md-input-container class="margin-top-32 setting-space">
+                                <label>Business Opening Timings</label>
+                                <input mdc-datetime-picker="" date="false" time="true" placeholder="Opening Time" minutes="true" type="text" id="opening" format="hh:mm a" short-time="true" minute-steps="30" ng-model="ctg.restTiming.openingTime.openingTime" today-btn="false" ng-disabled="ctg.restTiming.customDaysFlag"
+                                    name="opening">
+                                <div ng-messages="restaurantTiming.opening.$error">
+                                    <p class="error" ng-message="required">This field is required.</p>
+                                </div>
+                            </md-input-container>
+                        </div>
+                        <div class="col-md-6">
+                            <md-input-container class="margin-top-32 setting-space">
+                                <label>Business Closing Timings</label>
+                                <input mdc-datetime-picker="" date="false" time="true" placeholder="Closing Time" minutes="true" type="text" id="closing" format="hh:mm a" short-time="true" minute-steps="30" ng-model="ctg.restTiming.openingTime.closingTime" today-btn="false" ng-disabled="ctg.restTiming.customDaysFlag"
+                                    name="closing">
+                                <div ng-messages="restaurantTiming.closing.$error">
+                                    <p class="error" ng-message="required">This field is required.</p>
+                                </div>
+                            </md-input-container>
+                        </div>
+                        <div class="col-md-12">
+                            <md-input-container class="days-checkbox">
+                                <md-checkbox ng-model="ctg.restTiming.customDaysFlag">
+                                    Custom Day Timings
+                                </md-checkbox>
+                            </md-input-container>
+                        </div>
+                        <div ng-repeat="(keyTime, timing) in ctg.restTiming.daysTiming track by $index" ng-if="timing.enabled && ctg.restTiming.customDaysFlag">
+                            <div class="col-md-6">
+                                <md-input-container class="margin-top-32 setting-space">
+                                    <label>{{timing.day | capitalize}} Opening</label>
+                                    <input mdc-datetime-picker="" date="false" time="true" placeholder="Opening Time" minutes="true" type="text" format="hh:mm a" short-time="true" minute-steps="30" ng-model="timing.timings.openingTime" today-btn="false" name="openingTime{{keyTime}}">
+                                    <div ng-messages="restaurantTiming['openingTime'+$index].$error">
+                                        <p class="error" ng-message="required">This field is required.</p>
+                                    </div>
+                                </md-input-container>
+                            </div>
+                            <div class="col-md-6">
+                                <md-input-container class="margin-top-32 setting-space">
+                                    <label>{{timing.day | capitalize}} Closing</label>
+                                    <input mdc-datetime-picker="" date="false" time="true" placeholder="Closing Time" minutes="true" type="text" format="hh:mm a" short-time="true" minute-steps="30" ng-model="timing.timings.closingTime" today-btn="false" name="closingTime{{keyTime}}">
+                                    <div ng-messages="restaurantTiming['closingTime'+$index].$error">
+                                        <p class="error" ng-message="required">This field is required.</p>
+                                    </div>
+                                </md-input-container>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="restaurantTiming.$invalid" type="submit" class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div>
+
+                </form>
+            </div> -->
+
+
+
+
+
+
+
+
+            <div ba-panel ba-panel-title="" class="merchant-setting">
+                <div class="setting-title">
+                    <p>Food Hygiene Certificate or Proof of inspection/approval by council.</p>
+                </div>
+                <form name="hygenicForm" enctype="multipart/form-data" ng-submit="ctg.updateHygenceCertificates(ctg.certificates)">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-front-1" class="file-upload__label settings-upload">
+                                            First Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.firstImage && ctg.certificates.firstImage === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.firstImage">
+                                                        <img class="preview-img" ng-src="{{ctg.firstImage}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.certificates.firstImage && !ctg.firstImage">
+                                                        <img class="preview-img"
+                                                             ng-src="{{ctg.certificates.firstImage}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-front-1" required onchange="angular.element(this).scope().uploadHygeneDocs(this, 1);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-back-1" class="file-upload__label settings-upload">
+                                            Second Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.secoundImage && ctg.certificates.secoundImage === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.secoundImage">
+                                                        <img class="preview-img" ng-src="{{ctg.secoundImage}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.certificates.secoundImage && !ctg.secoundImage">
+                                                        <img class="preview-img"
+                                                             ng-src="{{ctg.certificates.secoundImage}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-back-1" required onchange="angular.element(this).scope().uploadHygeneDocs(this, 2);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3"></div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="!ctg.firstImage || !ctg.secoundImage || ctg.firstImage === '' || ctg.secoundImage === '' " type="submit" class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- <div ba-panel ba-panel-title="" class="merchant-setting"> -->
+            <!-- <div class="setting-title">
+                    <p>Government Approved ID (eg. Passport, Drivers License, etc)</p>
+                </div> -->
+            <!-- <form name="verificationForm" enctype="multipart/form-data" ng-submit="ctg.updateVerificationDocuments(ctg.documents)">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-front" class="file-upload__label settings-upload">
+                                            Front Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.identityDocumentFront && ctg.documents.identityDocumentFront === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Front Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.identityDocumentFront">
+                                                        <img class="preview-img" ng-src="{{ctg.identityDocumentFront}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.documents.identityDocumentFront && !ctg.identityDocumentFront">
+                                                        <img class="preview-img"
+                                                             ng-src="{{ctg.documents.identityDocumentFront}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-front" required onchange="angular.element(this).scope().showSettingVerificationImagePreview(this, 1);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-back" class="file-upload__label settings-upload">
+                                            Back Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                         ng-if="!ctg.identityDocumentBack && ctg.documents.identityDocumentBack === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                             src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Back Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.identityDocumentBack">
+                                                        <img class="preview-img" ng-src="{{ctg.identityDocumentBack}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                         ng-if="ctg.documents.identityDocumentBack && !ctg.identityDocumentBack">
+                                                        <img class="preview-img"
+                                                             ng-src="{{ctg.documents.identityDocumentBack}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-back" required onchange="angular.element(this).scope().showSettingVerificationImagePreview(this, 2);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3"></div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="!ctg.identityDocumentFront || !ctg.identityDocumentBack || ctg.identityDocumentFront === '' || ctg.identityDocumentBack === '' " type="submit" class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div>
+                </form>
+            </div> -->
+
+            <!-- <div ba-panel ba-panel-title="" class="merchant-setting"> -->
+            <!-- <div class="setting-title no-padding">
+                    <p>Bank Information</p>
+                </div> -->
+            <!-- <form name="bankInfo" ng-submit="ctg.bankInfo(ctg.bank)"> -->
+            <!-- <div class="col-sm-12"> 
+                        <div class="row">
+                            <div class="setting-fields-right">
+                                <div class="layout-fields">
+                                    <div class="form_fields">
+                                        <div class="password-fields">
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Sort Code</label>
+                                                <input type="text" id="routingNumber" name="accountTitle"
+                                                       ng-model="ctg.bank.routingNumber" required>
+                                                <div ng-messages="bankInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Account Number</label>
+                                                <input type="text" id="accountNumber" name="accountNumber"
+                                                       ng-model="ctg.bank.accountNumber" required>
+                                                <div ng-messages="bankInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container> -->
+            <!-- <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Companies House Registration Number (CRN)</label>
+                                                <input type="text" id="crnNumber" name="crnNumber"
+                                                    ng-model="ctg.bank.crnNumber" required>
+                                                <div ng-messages="bankInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container> -->
+            <!-- </div> -->
+            <!-- </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+            <!-- <div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="bankInfo.$invalid" type="submit"
+                                class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div> -->
+
+            <!-- </form> -->
+            <!-- </div> -->
+
+
+            <!-- <div ba-panel ba-panel-title="" class="merchant-setting">
+                <div class="setting-title no-padding">
+                    <p>Bank Additional Information</p>
+                </div>
+                <form name="bankAddInfo" ng-submit="ctg.bankAdditionalInfo(ctg.bankAdditional)">
+                    <div class="col-sm-12"> 
+                        <div class="row">
+                            <div class="setting-fields-right">
+                                <div class="layout-fields">
+                                    <div class="form_fields">
+                                        <div class="password-fields">
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>First Name</label>
+                                                <input type="text" id="bankFirstName" name="bankFirstName"
+                                                    ng-model="ctg.bankAdditional.bankFirstName" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Last Name</label>
+                                                <input type="text" id="bankLasttName" name="bankLasttName"
+                                                    ng-model="ctg.bankAdditional.bankLasttName" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+
+
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Job Title</label>
+                                                <input type="text" id="bankJobTitle" name="bankJobTitle"
+                                                    ng-model="ctg.bankAdditional.bankJobTitle" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Email</label>
+                                                <input type="text" id="bankEmail" name="bankEmail"
+                                                    ng-model="ctg.bankAdditional.bankEmail" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Address Line 1</label>
+                                                <input type="text" id="bankAddress1" name="bankAddress1"
+                                                    ng-model="ctg.bankAdditional.bankAddress1" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Address Line 2</label>
+                                                <input type="text" id="bankAddress2" name="bankAddress2"
+                                                    ng-model="ctg.bankAdditional.bankAddress2" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>Town or City</label>
+                                                <input type="text" id="bankCity" name="bankCity"
+                                                    ng-model="ctg.bankAdditional.bankCity" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space" style="width: 49%;">
+                                                <label>PostalCode</label>
+                                                <input type="text" id="bankPostalCode" name="bankPostalCode"
+                                                    ng-model="ctg.bankAdditional.bankPostalCode" required>
+                                                <div ng-messages="bankAddInfo.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-title no-padding">
+                            <p>Government Approved ID (eg. Passport, Drivers License, etc)</p>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3"></div>
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-doc-front" class="file-upload__label settings-upload">
+                                            Front Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                        ng-if="!ctg.identityDocumentFront1 && ctg.bankAdditional.docFront === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                            src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Front Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.identityDocumentFront1">
+                                                        <img class="preview-img"
+                                                            ng-src="{{ctg.identityDocumentFront1}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                        ng-if="ctg.bankAdditional.docFront && !ctg.identityDocumentFront1">
+                                                        <img class="preview-img"
+                                                            ng-src="{{ctg.bankAdditional.docFront}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-doc-front" required
+                                            onchange="angular.element(this).scope().showDocImagePreview(this, 1);"
+                                            accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="layout-container settings-wrapper">
+                                    <div class="file-upload image-layout">
+                                        <label for="upload-doc-back" class="file-upload__label settings-upload">
+                                            Back Image
+                                            <div class="image-preview">
+                                                <div class="images-parent">
+                                                    <div class="images-child"
+                                                        ng-if="!ctg.identityDocumentBack1 && ctg.bankAdditional.docBack === ''">
+                                                        <img style="width: 80px; margin-top: 35px"
+                                                            src="././././assets/img/icon-upload-image.svg">
+                                                        <p>Upload Back Image</p>
+                                                    </div>
+                                                    <div class="images-child" ng-if="ctg.identityDocumentBack1">
+                                                        <img class="preview-img" ng-src="{{ctg.identityDocumentBack1}}">
+                                                    </div>
+                                                    <div class="images-child"
+                                                        ng-if="ctg.bankAdditional.docBack && !ctg.identityDocumentBack1">
+                                                        <img class="preview-img"
+                                                            ng-src="{{ctg.bankAdditional.docBack}}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input id="upload-doc-back" required
+                                            onchange="angular.element(this).scope().showDocImagePreview(this, 2);"
+                                            accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3"></div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn"
+                        ng-if="!ctg.bankAdditional.docFront && ctg.bankAdditional.docFront === ''">
+                        <button formnovalidate ng-disabled="bankAddInfo.$invalid" type="submit"
+                            class="btn popupBtn detailsBtn topBtn">Save</button>
+                    </div>
+
+                </form>
+            </div> -->
+
+
+            <div ba-panel ba-panel-title="" class="merchant-setting">
+                <div class="setting-title no-padding">
+                    <p>Change Password</p>
+                </div>
+                <form name="changePassword" ng-submit="ctg.changePassword(ctg.password)">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="setting-fields-right">
+                                <div class="layout-fields">
+                                    <div class="form_fields">
+                                        <div class="password-fields">
+                                            <md-input-container class="margin-top-32 setting-space">
+                                                <label>Current Password</label>
+                                                <input type="password" id="currentPassword" name="currentPassword" ng-model="ctg.password.currentPassword" required>
+                                                <div ng-messages="changePassword.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                                <div ng-show="ctg.isPasswordError == true">
+                                                    <p class="error" ng-message="required">{{ctg.misMatchText}}</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space">
+                                                <label>New Password</label>
+                                                <input type="password" id="newPassword" name="newPassword" ng-model="ctg.password.newPassword" required>
+                                                <div ng-messages="changePassword.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                            <md-input-container class="margin-top-32 setting-space">
+                                                <label>Confirm Password</label>
+                                                <input type="password" id="confirmPassword" name="confirmPassword" ng-model="ctg.password.confirmPassword" required>
+                                                <div ng-messages="changePassword.$error.required">
+                                                    <p class="error" ng-message="required">This field is required.</p>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="changePassword.$invalid" type="submit" class="btn popupBtn detailsBtn topBtn">Save
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

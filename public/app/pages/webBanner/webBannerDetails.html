@@ -1,0 +1,141 @@
+<div class="row" style="margin-top: 10vh">
+
+  <div class="modal-content">
+    <form name="promotion2Form" class="form-horizontal" enctype="multipart/form-data" ng-submit="edit.addEditPromotion()">
+      <div class="modal-header">
+        <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+          <img src="../../../../assets/img/button-close.svg">
+        </button>
+        <h4 class="modal-title" ng-if="edit.item.formTitle == 'Edit'">Edit Advertisement</h4>
+        <h4 class="modal-title" ng-if="edit.item.formTitle != 'Edit'">Add Advertisement</h4>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <div class="col-sm-12">
+            <div class="file-upload">
+              <label for="upload" class="file-upload__label">
+                <div class="image-preview">
+                <div class="images-parent">
+                  <div class="images-child" style="margin-bottom: 0;" ng-if="!edit.image_source && !edit.item.imageUrl">
+                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                    <p>Advertisement Image</p>
+                    <P style="font-size: 12px;margin-top: 0px;">335w * 160h recommended size</P>
+                  </div>
+                  <div class="images-child" style="margin-bottom: 0;" ng-if="edit.image_source">
+                    <img class="preview-img" ng-src="{{edit.image_source}}">
+                  </div>
+                  <div class="images-child" style="margin-bottom: 0;" ng-if="edit.item.imageUrl && !edit.image_source">
+                    <img class="preview-img" ng-src="{{edit.item.imageUrl}}">
+                  </div>
+                  <span class="dimension-error">Dimensions for Ad must be: <strong>{{edit.adDimensions}}</strong></span>
+                </div>
+              </div>
+              </label>
+              <input id="upload" onchange="angular.element(this).scope().showPromotionImagePreview(this);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+            </div>
+            <md-input-container class="material-margin-top promotion2">
+              <label>Advertisement Type</label>
+              <md-radio-group ng-model="edit.item.type" ng-change="edit.onTypeChange()" required>
+                  <md-radio-button value="1">Home screen Ad</md-radio-button>
+                  <md-radio-button value="2">Full screen Ad</md-radio-button>
+                  <md-radio-button value="3">Banner Ad</md-radio-button>
+              </md-radio-group>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+
+            <md-input-container class="material-margin-top" style="margin-bottom: 40px;" ng-if="edit.item.type == 3" style="font-size: 20px;">
+              <label>Screens for banner ad</label>
+              <md-select ng-model="edit.item.selectedBannerScreens"
+                          data-md-container-class="selectdemoSelectHeader"
+                          multiple>
+                <md-optgroup label="Screens for banner ad">
+                  <md-button class="selectAll-btn" layout-fill value="all" ng-click="edit.checkAllBannerScreens()">Select all</md-button>
+                  <md-option ng-value="screen._id" ng-repeat="screen in edit.item.screensForBannerAd">{{screen.screen}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+
+            <md-input-container class="material-margin-top" style="margin-bottom: 40px;" ng-if="edit.item.type == 2" style="font-size: 20px;">
+              <label>Screens for full screen ad</label>
+              <md-select ng-model="edit.item.selectedFullScreens"
+                          data-md-container-class="selectdemoSelectHeader"
+                          multiple>
+                <md-optgroup label="merchants">
+                  <md-button class="selectAll-btn" layout-fill value="all" ng-click="edit.checkAllFullScreens()">Select all</md-button>
+                  <md-option ng-value="screen._id" ng-repeat="screen in edit.item.fullScreenAdd">{{screen.screen}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+
+            <md-input-container class="material-margin-top">
+              <label>Advertisement Duration in Milliseconds</label>
+              <input type="text" id="promotion_duration" name="promotion_duration" ng-model="edit.item.duration"
+                     required>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>Advertisement Priority</label>
+              <input type="number" id="promotion_priority" name="promotion_priority" ng-model="edit.item.priority"
+                     required>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>Advertisement Title</label>
+              <input type="text" id="promotion_label" name="promotion_label" ng-model="edit.item.name"
+                     required>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>Advertisement URL (e.g: http://example.com)</label>
+              <input type="text" id="promotion_url" name="promotion_url" ng-model="edit.item.redirectUrl">
+              <div ng-if="edit.errorUrlTrue">
+                <p class="error" ng-message="required">Please enter valid URL.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>Start Date</label>
+              <md-datepicker ng-model="edit.item.startDate" md-min-date="edit.todayDate"
+                             md-hide-icons="calendar" required></md-datepicker>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>End Date</label>
+              <md-datepicker ng-model="edit.item.endDate" md-min-date="edit.todayDate"
+                             md-hide-icons="calendar" required></md-datepicker>
+              <div ng-messages="promotion2Form.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top" style="font-size: 20px;">
+              <label>Cities</label>
+              <md-select ng-model="edit.item.selectedCities"
+                         data-md-container-class="selectdemoSelectHeader"
+                         multiple>
+                <md-optgroup label="cities">
+                  <md-button class="selectAll-btn" layout-fill value="all" ng-click="edit.checkAllCities()">Select all</md-button>
+                  <md-option ng-value="city._id" ng-repeat="city in edit.item.cities">{{city.name}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button formnovalidate type="submit" class="btn popupBtn">Save</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

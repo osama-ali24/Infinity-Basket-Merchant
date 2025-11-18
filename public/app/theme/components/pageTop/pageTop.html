@@ -1,0 +1,38 @@
+<div id="image-custom-popup"></div>
+
+<div class="page-top clearfix" scroll-position="scrolled" max-height="50" ng-class="{'scrolled': scrolled}">
+    <a href class="collapse-menu-link ion-navicon" ba-sidebar-toggle-menu></a>
+
+    <a href="/" ng-if="!user" class="al-logo clearfix" style="width: 100%;"><img src="/assets/img/output-onlinepngtools.png" style="height: 60px;width: 60px;"></a>
+    <div class="right-panel" ng-if="user">
+        <ul class="nav navbar-nav navbar-right nav-recent-activity">
+            <li ng-click="loadNotifications()" uib-dropdown on-toggle="toggled(open)">
+                <span class="notification-badge" ng-if="badgeCount>0">{{badgeCount}}</span>
+                <a href class="recent-activity" id="simple-dropdown" uib-dropdown-toggle><i
+                        class="fa fa-bell fa-custom-x"><span
+                            style="font-size: 15px; margin-left: 5px; font-family: 'Lato', sans-serif;">Notifications</span></i></a>
+                <div class="fade-bg"><img src="/assets/img/loader.gif"></div>
+                <ul infinite-scroll='lazyLoad()' infinite-scroll-container="'.menu-recent-activity'" infinite-scroll-disabled='busyLoadingData' infinite-scroll-distance='0' class="dropdown-menu menu-recent-activity" uib-dropdown-menu aria-labelledby="simple-dropdown">
+                    <li class="dropdown-title">Recent Notifications</li>
+                    <ul activities></ul>
+                </ul>
+            </li>
+            <li>
+                <a ui-sref="merchantSetting" uib-dropdown-toggle="" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-gear fa-custom-x"><span
+                            style="font-size: 15px; margin-left: 5px; font-family: 'Lato', sans-serif;">Settings</span></i>
+                </a>
+            </li>
+            <li>
+                <a ui-sref="#" uib-dropdown-toggle="" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-custom-x"><span style="font-size: 15px; margin-left: 5px; font-family: 'Lato', sans-serif;">{{user.name}}</span></i>
+                </a>
+            </li>
+            <li>
+                <a ui-sref="logout" uib-dropdown-toggle="" style="font-family: 'Lato', sans-serif !important;" class="dropdown-toggle logout-nav fa" aria-haspopup="true" aria-expanded="false">
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

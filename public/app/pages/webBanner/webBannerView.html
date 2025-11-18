@@ -1,0 +1,81 @@
+<div class="row" style="margin-top: 10vh">
+  <div class="modal-content">
+    <form name="categoryForm" class="form-horizontal">
+      <div class="modal-header">
+        <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+          <img src="../../../../assets/img/button-close.svg">
+        </button>
+        <h4 class="modal-title">Promotion Detail</h4>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <div class="col-sm-12">
+            <div class="file-upload">
+              <label for="upload" class="file-upload__label">
+                <div class="images-parent">
+                  <div class="images-child" ng-if="!edit.item.image">
+                    <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                    <p>Promotion Image</p>
+                  </div>
+                  <div class="images-child" ng-if="edit.item.image">
+                    <img class="preview-img" ng-src="{{edit.item.image}}">
+                  </div>
+                </div>
+              </label>
+            <input id="upload" onchange="angular.element(this).scope().showPromotionImagePreview(this);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+            </div>
+            <md-input-container class="material-margin-top">
+              <label>Promotion Label</label>
+              <input type="text" id="promotion_label" name="promotion_label" ng-model="edit.item.label"
+                     required autofocus>
+              <div ng-messages="promotionForm.$error.required">
+                <p class="error" ng-message="required">This field is required.</p>
+              </div>
+            </md-input-container>
+            <md-input-container class="material-margin-top" ng-if="edit.item.type === 2">
+              <label>Promotion URL</label>
+              <input type="text" id="promotion_url" name="promotion_url" ng-model="edit.item.url">
+            </md-input-container>
+            <md-input-container class="material-margin-top" ng-if="edit.item.type === 1">
+              <label>Discount Percentage</label>
+              <input type="text" id="discount" name="discount" ng-model="edit.item.discountPercentage">
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>Start Date</label>
+              <input type="text" id="start_date" name="start_date" ng-value="edit.item.startDate*1000 | date: 'dd/MM/y'">
+            </md-input-container>
+            <md-input-container class="material-margin-top">
+              <label>End Date</label>
+              <input type="text" id="end_date" name="end_date" ng-value="edit.item.endDate*1000 | date: 'dd/MM/y'">
+            </md-input-container>
+            <md-input-container ng-if="edit.item.type === 2" class="material-margin-top" style="font-size: 20px;">
+              <label>Cities</label>
+              <md-select ng-model="edit.item.selectedCities"
+                         data-md-container-class="selectdemoSelectHeader"
+                         multiple>
+                <md-optgroup label="cities">
+                  <md-option ng-value="city._id" ng-repeat="city in edit.item.cityIds">{{city.name}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+            <md-input-container ng-if="edit.item.type === 2" class="margin-top-42" style="font-size: 20px;">
+              <label>Vendor Types</label>
+              <md-select ng-model="edit.item.selectedMerchants"
+                         data-md-container-class="selectdemoSelectHeader"
+                         multiple>
+                <md-optgroup label="merchants">
+                  <md-option ng-value="merchant._id" ng-repeat="merchant in edit.item.merchantTypeIds">{{merchant.name}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button style="visibility: hidden" type="submit" class="btn popupBtn">Save</button>
+      </div>
+    </form>
+  </div>
+
+</div>

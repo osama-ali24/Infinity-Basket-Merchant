@@ -1,0 +1,96 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <span class="buttons page-top-btn">
+                <a ng-click="ctg.addEditBanner(item, 'add')" class="btn btn-primary detailsBtn topBtn">Add Banner</a><br /><br />
+            </span>
+            <div ba-panel ba-panel-title="Banners" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="ctg.banners" st-pipe="ctg.getBanners">
+                        <thead>
+                            <tr>
+                                <th colspan="5" class="padding-l-r-0">
+                                    <ul class="tab-filters pull-left padding-l-r-0">
+                                        <li ng-click="ctg.filterListings('1')" ng-class="{'active' : ctg.bannerStatus == '1'}"><span>Active</span></li>
+                                        <li ng-click="ctg.filterListings('0')" ng-class="{'active' : ctg.bannerStatus == '0'}"><span>Inactive</span></li>
+                                        </li>
+                                    </ul>
+                                </th>
+                                <th colspan="1" class="show-entry pull-right padding-l-r-0">
+                                    <span ng-if="ctg.banners.length > 0" class="text-contact showOrders1 padding-top-37">Show Entries</span>
+                                    <select ng-if="ctg.banners.length > 0" st-search="ae" st-input-event="change" class="input-sm showOrders" ng-model="ctg.show">
+                                        <option value="">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="40">40</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                    <input st-search="" ng-model="ctg.search" placeholder="Search here..." class="input-sm form-control searchText" type="search" maxlength="20" />
+                                </th>
+                            </tr>
+                            <tr ng-if="ctg.banners.length > 0" class="black-muted-bg" style="background: transparent">
+                                <th>Image</th>
+                                <th>Banner Type</th>
+                                <!-- <th>Start Date</th> -->
+                                <!-- <th>EndDate</th> -->
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in ctg.banners track by $index">
+                                <td>
+                                    <img ng-if="item.type === 1" class="category-img" src="{{item.url}}" />
+                                    <video ng-if="item.type === 2" controls width="200" src="{{item.url}}">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </td>
+                                <td>{{(item.type === 1)? 'Image' : 'Video'}}</td>
+                                <!-- <td>{{item.startDate * 1000 | date: 'MMM d, y'}}</td> -->
+                                <!-- <td>{{item.endDate * 1000 | date: 'MMM d, y'}}</td> -->
+                                <td class="alignCenter">
+                                    <span class="badge badge-success-custom" ng-if="item.status === 1">
+                                        Active
+                                    </span>
+                                    <span class="badge badge-success-custom" ng-if="item.status === 0">
+                                        Inactive
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="buttons">
+                                        <!-- <a ng-click="ctg.editPromotionListing(item, 'edit')" class="btn btn-success detailsBtn gray" >Edit</a> -->
+                                        <div ng-if="ctg.bannerStatus < 2">
+                                            <a ng-if="ctg.bannerStatus === 1" ng-click="ctg.changeBannerStatus(false, item._id)" class="btn btn-danger detailsBtn red">Inactive</a>
+                                            <a ng-if="ctg.bannerStatus === 0" ng-click="ctg.changeBannerStatus(true, item._id)" class="btn btn-danger detailsBtn gray">Active</a>
+                                        </div>
+                                        <a ng-click="ctg.deleteBanner(item._id)" class="btn btn-danger detailsBtn red" style="margin-top:10px">Delete</a>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <div ng-show="ctg.noRecordFound" class="text-center no-data-found">
+                            <div>
+                                <p class="last-child">No Record Found.</p>
+                            </div>
+                        </div>
+                        <div id="error-msg"></div>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    <div st-pagination="" st-items-by-page="ctg.itemsPerPage"></div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div ng-show="ctg.noDataFound && ctg.search == ''" class="text-center no-data-found">
+                        <div>
+                            <p>You haven't added any banner</p>
+                            <p class="last-child">Please add banner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

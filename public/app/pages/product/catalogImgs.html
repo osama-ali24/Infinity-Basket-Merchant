@@ -1,0 +1,97 @@
+<style>
+    input[type=checkbox].css-checkbox {
+        display: none;
+    }
+
+    .css-label {
+        display: flex;
+        width: 205px;
+        height: 200px;
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    input[type=checkbox].css-checkbox:checked+label.css-label {
+        background-position: 0 0;
+        border: 3px solid #2FBCDF;
+    }
+
+    .modal-dialog {
+        overflow-y: initial !important;
+    }
+
+    .modal-body-style {
+        height: 500px;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        padding: 40px !important;
+    }
+
+    .error-msg {
+        margin-left: 138px;
+    }
+
+    #error-text {
+        color: red;
+    }
+</style>
+
+<div class="row" style="margin-top: 10vh">
+    <div class="modal-content">
+        <form name="productForm" class="form-horizontal" enctype="multipart/form-data">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title">Add Product</h4>
+            </div>
+            <div class="modal-body" ng-class="catalogs.items.item.imgs.length > 0 ? 'modal-body-style' : ''">
+                <div class="form-group">
+                    <div class="col-sm-7">
+                        <md-input-container>
+                            <label>Search Product</label>
+                            <input type="text" id="searchText" name="searchText" ng-model="catalogs.searchText" ng-model-options="{ debounce: 500 }" ng-change="catalogs.searchCatalogueProducts()">
+                        </md-input-container>
+                    </div>
+                    <div class="col-sm-5">
+                        <!-- <span style="float:left;line-height: 30px;">Sort By:</span> -->
+                        <div class="filer-dd">
+                            <select class="form-control" ng-change="catalogs.sortByProducts()" ng-model="catalogs.selectedSort">
+                                <option value="" selected>Sort By </option>
+                                <option ng-repeat="sort in catalogs.sortValues" ng-value="{{sort.id}}">{{sort.value}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="layout-container">
+                            <div class="file-upload image-layout" ng-repeat="key in catalogs.items.item.imgs" style="margin-bottom: 100px;" ng-class="$index%2 === 0 ? 'file-upload image-layout' : 'file-upload image-layout shift-right'">
+                                <input type="checkbox" id="myCheckbox1{{$index}}" class="css-checkbox" ng-click="catalogs.addCatalogImgs(key, $event)" />
+                                <label for="myCheckbox1{{$index}}" class="file-upload__label css-label">
+                                    <div class="image-preview">
+                                        <div class="images-parent">
+                                            <div class="images-child">
+                                                <img class="preview-img" ng-src="{{key.firstImage}}">
+                                                <b>Product Name:</b> <span>{{key.productName}}</span>,
+                                                <b>Product Unit:</b> <span>{{key.unit}}</span>,
+                                                <b>Product Price:</b> <span>{{key.price}}</span>
+                                                <b>Product Images Count:</b> <span>{{key.imagesLength}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div ng-if="!catalogs.items.item.imgs" class="error-msg">
+                                <h1 id="error-text"> No images found </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" ng-if="catalogs.items.item.imgs.length > 0">
+                <!--<button formnovalidate type="submit" class="btn popupBtn margin-left-0">Save</button>-->
+            </div>
+        </form>
+    </div>
+</div>

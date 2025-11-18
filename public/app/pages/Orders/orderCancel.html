@@ -1,0 +1,81 @@
+<style>
+    input[type=checkbox].css-checkbox {
+        display: none;
+    }
+
+    .css-label {
+        display: flex;
+        width: 205px;
+        height: 200px;
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    input[type=checkbox].css-checkbox:checked+label.css-label {
+        background-position: 0 0;
+        border: 3px solid #2FBCDF;
+    }
+
+    .modal-dialog {
+        overflow-y: initial !important;
+    }
+
+    .modal-body-style {
+        height: 500px;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        padding: 40px !important;
+    }
+
+    .error-msg {
+        margin-left: 138px;
+    }
+
+    #error-text {
+        color: red;
+    }
+</style>
+
+<div class="row" style="margin-top: 10vh">
+    <div class="modal-content" id="reject-model">
+        <form name="productForm" class="form-horizontal" enctype="multipart/form-data" ng-submit="rejectOrder(data)">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title">Rejected Reason</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <div class="layout-container">
+                            <!-- <textarea class="form-control" rows="5" id="rejectedReason" name="rejectedReason"
+                                ng-model="data.rejectedReason" placeholder="Please enter rejected reason."
+                                required></textarea>
+                            <div ng-messages="productForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div> -->
+
+                            <md-input-container class="material-margin-top">
+                                <!-- <label>Email Address</label> -->
+                                <textarea rows="5" id="rejectedReason" name="rejectedReason"
+                                    ng-model="data.rejectedReason" placeholder="Please enter rejected reason."
+                                    required></textarea>
+                                <div ng-messages="productForm.$error.required">
+                                    <p class="error required-en" ng-message="required">This field is required.</p>
+                                </div>
+                            </md-input-container>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button formnovalidate type="submit" ng-disabled="productForm.$invalid"
+                    class="btn popupBtn margin-left-0">Reject Order</button>
+            </div>
+        </form>
+    </div>
+</div>

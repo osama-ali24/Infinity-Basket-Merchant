@@ -1,0 +1,74 @@
+{
+    "name": "Infinity-merhant",
+    "description": "",
+    "version": "1.0.0",
+    "author": {
+        "name": "Raza Tayyab",
+        "email": "raza.tayyab@vizteck.com"
+    },
+    "engines": {
+        "node": ">=8.x"
+    },
+    "scripts": {
+        "start": "./node_modules/.bin/cross-env NODE_ENV=development NODE_TLS_REJECT_UNAUTHORIZED=0 ./node_modules/.bin/nodemon app.js",
+        "test": "./node_modules/.bin/cross-env NODE_ENV=test ./node_modules/.bin/babel-tape-runner test/test-*.js"
+    },
+    "dependencies": {
+        "angular-animate": "^1.6.6",
+        "body-parser": "^1.19.0",
+        "bower": "^1.8.8",
+        "chalk": "^2.1.0",
+        "co": "~4.6.0",
+        "connect-flash": "^0.1.1",
+        "connect-mongo": "^4.1.0",
+        "cookie-parser": "~1.4.1",
+        "cookie-session": "^1.4.0",
+        "cross-env": "~5.0.0",
+        "ejs": "^2.5.7",
+        "express": "^4.15.3",
+        "express-session": "~1.15.1",
+        "express-validator": "^3.2.1",
+        "glob": "^7.1.2",
+        "grunt-cache-busting": "0.0.11",
+        "grunt-cli": "^1.3.2",
+        "grunt-concat-css": "^0.3.2",
+        "grunt-concurrent": "latest",
+        "grunt-contrib-concat": "^1.0.1",
+        "grunt-contrib-cssmin": "^2.2.1",
+        "grunt-contrib-jshint": "latest",
+        "grunt-contrib-nodemon": "^0.5.2",
+        "grunt-contrib-uglify": "^3.4.0",
+        "grunt-contrib-watch": "latest",
+        "grunt-copy": "latest",
+        "grunt-env": "latest",
+        "grunt-execute": "^0.2.2",
+        "grunt-karma": "^4.0.0",
+        "grunt-mocha-test": "latest",
+        "jade": "^1.11.0",
+        "jshint-stylish": "^2.2.1",
+        "karma": "^6.1.1",
+        "lodash": "^4.17.4",
+        "mocha": "^8.3.0",
+        "morgan": "^1.9.0",
+        "serve-favicon": "^2.5.0",
+        "winston": "^2.3.1"
+    },
+    "devDependencies": {
+        "babel-eslint": "~7.2.1",
+        "babel-preset-stage-0": "~6.24.1",
+        "babel-tape-runner": "~2.0.1",
+        "eslint": "~3.19.0",
+        "grunt": "^1.5.2",
+        "nodemon": "^2.0.7",
+        "supertest": "~3.0.0",
+        "tape": "~4.6.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git@bitbucket.org:mobnext/infinity_merchant.git"
+    },
+    "keywords": [
+        "mvc",
+        "boilerplate"
+    ]
+}

@@ -1,0 +1,66 @@
+<div class="row" style="margin-top: 10vh">
+    <div class="modal-content">
+        <form name="bannerForm" class="form-horizontal" enctype="multipart/form-data" ng-submit="edit.addEditBanner()">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title">{{edit.item.formTitle}} Banner</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+
+                        <!-- <md-input-container class="material-margin-top" style="font-size: 20px;">
+                            <label>Banner Type</label>
+                            <md-select ng-model="edit.item.type" data-md-container-class="selectdemoSelectHeader">
+                                <md-optgroup label="cities">
+                                    <md-option ng-value="type._id" ng-repeat="type in edit.item.bannerTypes">{{type.name}}</md-option>
+                                </md-optgroup>
+                            </md-select>
+                        </md-input-container> -->
+
+                        <div class="file-upload" ng-if="edit.item.type === 1" style="margin-top: 15px;">
+                            <label for="upload" class="file-upload__label">
+                                <div class="images-parent">
+                                    <div class="images-child" ng-if="edit.item.url === ''" style="margin-bottom: 15px;">
+                                        <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                                        <p>Banner Image</p>
+                                    </div>
+                                    <div class="images-child" ng-if="edit.item.url !== ''" style="margin-bottom: 15px;">
+                                        <img id="bannerImageDisplay" class="preview-img" ng-src="{{edit.item.url}}">
+                                    </div>
+                                </div>
+                                <p style="text-align: center; font-size: 12px;">Banner image dimensions must be 1920X600</p>
+                            </label>
+                            <input id="upload" onchange="angular.element(this).scope().showBannerImagePreview(this);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                        </div>
+
+                        <!-- <md-input-container class="file-upload" style="margin-top: 15px; margin-bottom: 15px;" ng-if="edit.item.type === 2"> -->
+                            <!-- <label for="file-upload" class="mb-0 btn btn-primary save-btn" style="padding:8px; background:#efefef;">
+                                <i class="fa mr-2 fa-cloud-upload-alt"></i>Upload Video
+                            </label> -->
+                            <!-- <input type="file" id="file-upload" name="file-upload" accept="video/*" onchange="angular.element(this).scope().showBannerVideo(this);" />
+                        </md-input-container> -->
+                        <!-- <md-input-container class="material-margin-top">
+                            <label>Start Date</label>
+                            <md-datepicker ng-model="edit.item.startDate" md-min-date="edit.todayDate" md-hide-icons="calendar" required></md-datepicker>
+                            <div ng-messages="bannerForm.$error.required">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                        <md-input-container class="material-margin-top">
+                            <label>End Date</label>
+                            <md-datepicker ng-model="edit.item.endDate" md-min-date="edit.todayDate" md-hide-icons="calendar" required></md-datepicker>
+                            <div ng-messages="bannerForm.$error.required">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container> -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"> <button type="submit" class="btn popupBtn">{{edit.buttonTitle}}</button> </div>
+        </form>
+    </div>
+</div>

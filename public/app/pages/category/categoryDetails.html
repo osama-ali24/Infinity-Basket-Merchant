@@ -1,0 +1,64 @@
+<div class="row" style="margin-top: 10vh">
+
+    <div class="modal-content">
+        <form name="categoryForm" class="form-horizontal" enctype="multipart/form-data"
+            ng-submit="edit.addEditCategory()">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title" ng-if="edit.item.formTitle == 'Edit'">Edit Category</h4>
+                <h4 class="modal-title" ng-if="edit.item.formTitle != 'Edit'">Add New Category</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>Category Name</label>
+                            <input type="text" id="category" name="category" ng-model="edit.item.name" required
+                                autofocus>
+                            <div ng-messages="categoryForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>Position on Home Screen</label>
+                            <input type="text" ng-model="edit.item.position"  required autofocus>
+                            <div ng-messages="categoryForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+
+                        <!--<md-input-container class="md-check-box material-margin-15">-->
+                        <!--<md-checkbox ng-model="edit.item.isParentCategory" class="parent-category-checkbox">-->
+                        <!--Is Parent Category-->
+                        <!--</md-checkbox>-->
+                        <!--</md-input-container>-->
+
+                        <md-input-container ng-if="!edit.item.isParentCategory"
+                            class="material-margin-top rtl-unit-margin ltr-unit-margin">
+                            <label>Parent Category</label>
+                            <md-select ng-model="edit.category._id">
+                                <md-option ng-repeat="category in edit.categories" ng-value="category._id">
+                                    {{category.name}}
+                                </md-option>
+                            </md-select>
+                            <!--<div ng-if="edit.categories == '' || edit.categories == undefined">-->
+                            <!--<p class="error required-en" ng-message="required">This field is required.-->
+                            <!--</p>-->
+                            <!--</div>-->
+                        </md-input-container>
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button formnovalidate type="submit" class="btn popupBtn">Save</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>

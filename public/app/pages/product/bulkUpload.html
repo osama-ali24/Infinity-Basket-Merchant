@@ -1,0 +1,51 @@
+<div class="row" style="margin-top: 10vh">
+
+  <div class="modal-content">
+    <form name="productForm" class="form-horizontal" enctype="multipart/form-data">
+      <div class="modal-header">
+        <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+          <img src="../../../../assets/img/button-close.svg">
+        </button>
+        <h4 class="modal-title">Bulk Upload Products</h4>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <div class="col-sm-12">
+            <ng-csv-import
+                    class="import"
+                    header="csv.header"
+                    separator="csv.separator"
+                    content="csv.content"
+                    result="csv.result"
+                    displaytext="displaytext"
+                    total-processed="totalProcessed"></ng-csv-import>
+                <md-input-container class="material-margin-top rtl-unit-margin ltr-unit-margin">
+                  <label>Category</label>
+                  <md-select ng-model="bulk.item.category" required>
+                    <md-option ng-repeat="category in bulk.item.categories"
+                               ng-value="category._id">
+                      {{category.name}}
+                    </md-option>
+                  </md-select>
+                  <div ng-messages="productForm.$error.required">
+                    <p class="error required-en" ng-message="required">This field is required.</p>
+                  </div>
+                </md-input-container>
+            </div>
+          </div>
+        </div>
+      <div class="modal-footer" ng-if="csv.result" ng-init="toPrettyJSON(csv.result)">
+        <dl>
+          <dt >Number of Products :{{productscount}}</dt>
+        </dl>
+        <button formnovalidate type="submit" ng-click="startimport()" ng-disabled="flag == true" class="btn popupBtn margin-left-0">Save</button>
+      </div>
+      <div class="modal-footer" ng-if="!csv.result">
+        <button type="submit" ng-disabled="true" class="btn popupBtn margin-left-0">Save</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

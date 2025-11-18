@@ -1,0 +1,20 @@
+doctype html
+html(lang='en', ng-app='BlurAdmin')
+    base(href='/')
+    include ../includes/head
+    body(ng-controller="ParentController", ng-strict-di)
+        span(us-spinner spinner-key="spinner-1")
+        div(class="body-bg")
+        main(ng-if='$pageFinishedLoading ', ng-class="{ 'menu-collapsed': $baSidebarService.isMenuCollapsed()}")
+            ba-sidebar
+            page-top
+            .al-main
+                .al-content
+                    content-top
+                    div(ui-view='')
+            back-top
+        #preloader-img(ng-show='!$pageFinishedLoading')
+            img(src="https://infinitystaging.s3.me-south-1.amazonaws.com/app_icon.png")
+        #preloader(ng-show='!$pageFinishedLoading')
+            div
+        include ../includes/foot

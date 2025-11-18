@@ -1,0 +1,153 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="Custom Order" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <form name="customOrderForm" class="form-horizontal" enctype="multipart/form-data" ng-submit="co.createCustomOrder()" autocomplete="off">
+                        <div class="layout-fields">
+                            <div class="col-md-6">
+                                <div class="form-fields">
+                                    <md-input-container class="margin-top-32 static-eng">
+                                        <label for="category">PickUp</label>
+                                        <input type="text" id="pickUp" name="pickUp" ng-model="co.customOrderData.pickUp.address" required autofocus autocomplete="off" placeholder="&nbsp;">
+                                        <div class="md-errors-spacer"></div>
+                                        <div ng-messages="customOrderForm.$error.required">
+                                            <p class="error required-en " ng-message="required">This field is required.
+                                            </p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-fields">
+                                    <md-input-container class="margin-top-32 static-eng">
+                                        <label for="category">DropOff</label>
+                                        <input type="text" id="dropOff" name="dropOff" ng-model="co.customOrderData.dropOff.address" required autocomplete="off" placeholder="&nbsp;">
+                                        <div class="md-errors-spacer"></div>
+                                        <div ng-messages="customOrderForm.$error.required">
+                                            <p class="error required-en" ng-message="required">This field is required.
+                                            </p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="products" ng-repeat="productItem in co.customOrderData.productItems">
+                                    <div class="col-md-12">
+                                        <div class="col-md-3">
+                                            <div class="file-upload">
+                                                <label for="{{productItem.id}}" class="file-upload__label">
+                                                    <div class="image-preview">
+                                                        <div class="images-parent">
+                                                            <div class="images-child" ng-if="!productItem.image_source"
+                                                                style="height: 150px;">
+                                                                <img style="width: 80px; margin-top: 35px"
+                                                                    src="../../../../assets/img/icon-upload-image.svg">
+                                                            </div>
+                                                            <div class="images-child" ng-if="productItem.image_source"
+                                                                style="height: 150px;">
+                                                                <img class="preview-img"
+                                                                    ng-src="{{productItem.image_source}}"
+                                                                    style="height: 150px;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </label>
+                                                <input id="{{productItem.id}}" onchange="angular.element(this).scope().showPromotionImagePreview(this, angular.element(this).scope().$index);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <md-input-container class="margin-top-32 static-eng">
+                                                <label for="category">Enter PickUp Item Name</label>
+                                                <input type="text" ng-model="productItem.itemName" required>
+                                                <div class="md-errors-spacer"></div>
+                                                <div ng-messages="customOrderForm.$error.required">
+                                                    <p class="error required-en" ng-message="required">This field is required.
+                                                    </p>
+                                                </div>
+                                            </md-input-container>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn pull-right" ng-click="co.addNewProduct()"> + Add
+                                    Another Item</button>
+                            </div>
+
+                            <div class="col-md-12">
+                                <md-input-container class="margin-top-32 static-eng">
+                                    <label for="category">Enter PickUp Item Name</label>
+                                    <textarea id="specialInstructions" name="specialInstructions" ng-model="co.customOrderData.specialInstructions" placeholder="Add Instructions" rows="5"></textarea>
+                                </md-input-container>
+                            </div>
+
+                            <div class="col-md-12">
+                                <h4>How big is your parcel?</h4>
+                                <div class="sizes" style="display: flex;">
+                                    <div class="psize custom-items-icons" id="size1" ng-click="co.changePackageSize(1)">
+                                        <img src="assets/img/pickup_size_small.png">
+                                        <span>SMALL</span>
+                                    </div>
+                                    <div class="psize custom-items-icons" id="size2" ng-click="co.changePackageSize(2)">
+                                        <img src="assets/img/pickup_size_medium.png">
+                                        <span>MEDIUM</span>
+                                    </div>
+                                    <div class="psize custom-items-icons" id="size3" ng-click="co.changePackageSize(3)">
+                                        <img src="assets/img/pickup_size_large.png">
+                                        <span>LARGE</span>
+                                    </div>
+                                    <div class="psize custom-items-icons" id="size4" ng-click="co.changePackageSize(4)">
+                                        <img src="assets/img/pickup_size_xlarge.png">
+                                        <span>X-LARGE</span>
+                                    </div>
+                                    <div class="psize custom-items-icons" id="size5" ng-click="co.changePackageSize(5)">
+                                        <img src="assets/img/pickup_size_huge.png">
+                                        <span>HUGE</span>
+                                    </div>
+                                </div>
+                                <div style="text-align: center;margin-bottom: 15px;" ng-if="co.customOrderData.packageSize">{{co.sizesArray[co.customOrderData.packageSize - 1]}}</div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <h4>Is your pick up fragile?</h4>
+
+                                <md-radio-group ng-model="co.customOrderData.isFragile" style="display: flex;">
+                                    <md-radio-button value="Yes" style="width: 80px">Yes</md-radio-button>
+                                    <md-radio-button value="No"> No </md-radio-button>
+                                </md-radio-group>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="payment">
+                                    <h3> Payment Method</h3>
+                                    <button ng-if="!co.customOrderData.paymentCard" ng-click="co.goTo('paymentCard')">Please Add Card</button>
+
+                                    <md-radio-group ng-model="co.customOrderData.paymentCard" required>
+                                        <md-radio-button ng-repeat="item in co.cards track by $index" value="{{item.cardId}}">Last Four: {{item.lastFour}},&nbsp;&nbsp;&nbsp; Exp: {{item.expMonth}}/{{item.expYear}}
+                                        </md-radio-button>
+                                    </md-radio-group>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="calculations">
+                                    <ul class="list-group">
+                                        <li class="list-group-item"> Distance <span class="badge">{{ co.customOrderData.costBreakDown.distance }}</span>
+                                        </li>
+                                        <li class="list-group-item"> Delivery Charges <span class="badge">RS
+                                                {{ co.customOrderData.costBreakDown.deliveryCharges | number : 2 }}</span> </li>
+                                        <li class="list-group-item"> Total Charges <span class="badge">RS
+                                                {{ co.customOrderData.costBreakDown.totalCharges | number : 2 }}</span> </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button formnovalidate ng-disabled="customOrderForm.$invalid" type="submit" class="btn popupBtn margin-left-0" style="background: #F9B123; color: #FFF; border-color: #F9B123;">Confirm PickUp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

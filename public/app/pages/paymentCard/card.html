@@ -1,0 +1,49 @@
+<div class="row" style="margin-top: 10vh">
+    <div class="modal-content">
+        <form class="form-horizontal" name="cardForm" stripe-form="stripeCallback">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+                    <img src="../../../../assets/img/button-close.svg">
+                </button>
+                <h4 class="modal-title">Add Card</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>Name</label>
+                            <input ng-model="name" required>
+                        </md-input-container>
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>Card Number</label>
+                            <input ng-model="number" payments-format="card" payments-validate="card" name="card" required>
+                            <div ng-messages="cardForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>Expiry</label>
+                            <input ng-model="expiry" payments-format="expiry" payments-validate="expiry" name="expiry" required>
+                            <div ng-messages="cardForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+
+                        <md-input-container class="material-margin-top static-eng">
+                            <label>CVC</label>
+                            <input ng-model="cvc" payments-format="cvc" payments-validate="cvc" name="cvc" required>
+                            <div ng-messages="cardForm.$error.required">
+                                <p class="error required-en" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn popupBtn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>

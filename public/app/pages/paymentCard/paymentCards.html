@@ -1,0 +1,41 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <span class="buttons page-top-btn">
+                <a ng-click="pc.addNewCard()" class="btn btn-primary detailsBtn topBtn">Add Card</a><br /><br />
+            </span>
+            <div ba-panel ba-panel-title="Payment Cards" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="pc.cards" st-pipe="pc.getPaymentCards">
+                        <thead>
+                            <tr ng-if="pc.cards.length > 0" class="black-muted-bg" style="background: transparent">
+                                <th>Card lastFour</th>
+                                <th>Card Expiry</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in pc.cards track by $index">
+                                <td>{{item.lastFour}}</td>
+                                <td>{{item.expMonth}}/{{item.expYear}}</td>
+                                <td>
+                                    <span class="buttons">
+                                        <a ng-if="!item.isDefault" ng-click="pc.makeDefaultCard(item)" class="btn btn-primary detailsBtn gray">Make Default</a><br /><br />
+                                        <a ng-if="!item.isDefault" ng-click="pc.deleteCard(item)" class="btn btn-primary detailsBtn black">Remove Card</a>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <div ng-show="pc.noDataFound" class="text-center no-data-found">
+                            <div>
+                                <p>You haven't added any payment card yet.</p>
+                                <p class="last-child">Please add new card</p>
+                            </div>
+                        </div>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

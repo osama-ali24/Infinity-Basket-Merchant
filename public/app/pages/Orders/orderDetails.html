@@ -1,0 +1,326 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12" id="printSectionId">
+            <div ba-panel ba-panel-title="Order Details" ba-panel-class="with-scroll">
+                <div class="col-md-6">
+                    <div class="back-to-page">
+                        <a ui-sref="merchantOrder"><img class="back-btn" src="../../../../assets/img/button-back.svg"> Back to Orders
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="display: flex;">
+                        <span class="buttons order-buttons cancel-orders">
+                        <a class="printBtn white pull-right" ng-click="printToCart()" style="background: #F9B123;
+                        color: #FFF;
+                        border-color: #F9B123;">A4 Print</a>
+                      </span>
+                        <span class="buttons order-buttons cancel-orders">
+                        <a class="printBtn white pull-right" ng-click="printToCartPOS()" style="background: #F9B123;
+                        color: #FFF;
+                        border-color: #F9B123;">POS Print</a>
+                      </span>
+                    </div>
+
+                    <span class="buttons order-buttons cancel-orders" ng-if="orderCancel">
+                        <a class="ordersBtn white pull-right" ng-click="orderStatusChange(0)">Cancel Order</a>
+                      </span>
+                </div>
+                <div class="col-md-9 left-order">
+                    <div class="horizontal-scroll">
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" class="text-center-popup padding-top-fix">
+                                            <span class="table-heading">Order Details</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Id</td>
+                                        <td class="text-right">{{ order.orderId }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Date</td>
+                                        <td class="text-right direction-ltr">{{order.orderDateTime}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Type</td>
+                                        <td class="text-right direction-ltr">{{order.type == 2 ? 'Custom' : 'Vendor'}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Delivery Type</td>
+                                        <td class="text-right direction-ltr">{{order.deliveryType == 2 ? 'Delivery' : 'Pickup'}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Payment Method</td>
+                                        <td class="text-right direction-ltr">{{order.paymentMethod == 1 ? 'Cash' : 'Card'}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Change Required</td>
+                                        <td class="text-right direction-ltr">{{order.isChangeRequired ? 'Yes' : 'No'}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="order.isChangeRequired">
+                                        <td class="col-sm-4 col-heading">Change Type</td>
+                                        <td class="text-right direction-ltr">{{order.changeType == 1 ? '1000' : '5000'}}
+                                        </td>
+                                    </tr>
+                                    <!-- <tr>
+                                        <td class="col-sm-4 col-heading">Payment Method</td>
+                                        <td class="text-right">Credit Card</td>
+                                    </tr> -->
+                                    <tr ng-if="order.type == 2">
+                                        <td class="col-sm-4 col-heading">Pickup Address</td>
+                                        <td class="text-right">{{order.pickUpAddress.address || "N/A"}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Delivery Address</td>
+                                        <td class="text-right">{{order.deliveryAddress || "N/A"}}</td>
+                                    </tr>
+                                    <tr ng-if="order.type == 2">
+                                        <td class="col-sm-4 col-heading">Special Instructions</td>
+                                        <td class="text-right">{{order.orderNote || "N/A"}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-order-invoice" ng-if="order.type == 1">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5" class="text-center-popup">
+                                            <span class="table-heading">Product Details</span>
+                                        </th>
+                                    </tr>
+                                    <tr class="black-muted-bg" style="background: transparent">
+                                        <th>Name</th>
+                                        <th>Image</th>
+                                        <th>Qty</th>
+                                        <th>Price</th>
+                                        <th>Discounted</th>
+                                        <th>Promotional</th>
+                                        <th>Rejection Reason</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-if="order.products.length > 0" ng-repeat="product in order.products">
+                                        <td>
+                                            <div>
+                                                <div>
+                                                    <div>
+                                                        <div>
+                                                            <span>{{product.name || "N/A"}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-repeat="sideOption in product.sideOptions">
+                                                    <div class="all-addons">
+                                                        <div class="col-heading pull-left margin-right-5">
+                                                            {{sideOption.title}}:
+                                                        </div>
+                                                        <div class="addon-inline" ng-repeat="addon in sideOption.options">
+                                                            <span>{{addon.option}} - RS {{addon.price}}</span><span ng-if='!$last'>,</span></div>
+                                                    </div>
+                                                </div>
+                                                <div ng-if="product.instructions">
+                                                    <div class="col-heading pull-left margin-right-5">Instruction:</div>
+                                                    <div>{{product.instructions}}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><img class="category-img" src="{{product.image || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{product.name}}"></td>
+                                        <td>{{product.quantity || 0}}</td>
+                                        <td>RS{{(product.price | number:2) || 0}}</td>
+                                        <td>RS{{(product.discountedPrice | number:2) || 0}}</td>
+                                        <td>RS{{(product.promotionalPrice | number:2) || 0}}</td>
+                                        <td>{{(product.rejectedReason) || 'N/A'}}</td>
+                                        <td>RS{{(product.productTotal | number:2) || 0}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-order-invoice" ng-if="order.type == 2">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="6" class="text-center-popup">
+                                            <span class="table-heading">Item Details</span>
+                                        </th>
+                                    </tr>
+                                    <tr class="black-muted-bg" style="background: transparent">
+                                        <th>Name</th>
+                                        <th>Image</th>
+                                        <th>Fragile</th>
+                                        <th>Package Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-if="order.items.length > 0" ng-repeat="item in order.items">
+                                        <td>
+                                            <div>
+                                                <div>
+                                                    <div>
+                                                        <div>
+                                                            <span>{{item.name || "N/A"}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><img class="category-img" src="{{item.image || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{item.name}}"></td>
+                                        <td>{{order.isPickUpFargile ? 'Yes' : 'No'}}</td>
+                                        <td>{{(order.packageSizeId.name) || "N/A"}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="text-center-popup">
+                                            <span class="table-heading">Price Details</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Price</td>
+                                        <td class="text-right">
+                                            RS{{(order.orderAmount | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading direction-ltr">Delivery Charge</td>
+                                        <td class="text-right" ng-if="order.isDeliveryFree === false">
+                                            RS{{(order.deliveryAmount | number:2) || 0}}
+                                        </td>
+                                        <td class="text-right" ng-if="order.isDeliveryFree === true">
+                                            Free
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Earned Amount</td>
+                                        <td class="text-right">
+                                            RS{{(order.appCharges | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <!-- <tr>
+                                  <td class="col-sm-4 col-heading">Delivery App Charges Amount</td>
+                                  <td class="text-right">RS{{(order.deliveryAppChargesAmount | number:2) || 0}}</td>
+                                </tr> -->
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Discount</td>
+                                        <td class="text-right">– RS{{(order.promoCodeDiscount | number:2) || '0.00'}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Total Amount</td>
+                                        <td class="text-right bold-color">RS{{(order.totalAmount | number:2) || 0}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 right-order">
+                    <div class="horizontal-scroll">
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center-popup text-align-left padding-top-fix">
+                                            <span class="table-heading">Status</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <div class="order-right-wrap">
+                                        <div class="col-sm-4 col-heading">Order Status</div>
+                                        <div class="col-sm-8 text-right">{{order.statusText || "N/A"}}</div>
+                                    </div>
+                                    <tr>
+                                        <td colspan="2">
+                                            <span class="buttons order-buttons" ng-if="orderReadForPickup">
+                        <a class="ordersBtn blue margin-bottom-20" ng-click="orderStatusChange(3)">Ready For Pickup</a>
+                      </span>
+                                            <span class="buttons order-buttons" ng-if="(order.status === 3 || order.status === 4 || order.status === 5 || order.status === 6) && order.deliveryType === 1">
+                        <a class="ordersBtn blue margin-bottom-20" ng-click="orderStatusChange(4)">Order Pickedup</a>
+                      </span>
+                                            <span class="buttons order-buttons" ng-if="order.status === 1">
+                        <a class="ordersBtn blue margin-bottom-20" ng-click="orderStatusChange(1)">Accept</a>
+                        <a class="ordersBtn" ng-click="orderStatusChange(2)"
+                           style="background-color: red;border-color: red;color: white;">Reject</a>
+                      </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="order-info margin-top-110">
+                            <div class="table-title">
+                                <div class="text-center-popup text-align-left padding-top-fix">
+                                    <span class="table-heading">Driver Info</span>
+                                </div>
+                            </div>
+                            <table class="table table-custom">
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-3 col-heading"><img class="order-img" src="{{order.rider.profileImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{order.rider.name || 'Rider name'}}">
+                                        </td>
+                                        <td class="col-sm-9">
+                                            <div class="div-tr">{{order.rider.name || "Name: N/A"}}</div>
+                                            <div class="div-tr">{{order.rider.phoneNumber || "Phone: N/A"}}</div>
+                                            <div class="div-tr">{{order.rider.email || "Email: N/A"}}</div>
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="order.receiptURL !== ''">
+                                        <td colspan="2">
+                                            <div style="display: flex; flex-direction: column;">
+                                                <span style="margin-bottom: 10px;">Delivery Image</span>
+                                                <a style="cursor: pointer;" ng-click="displayImagePopup(order.receiptURL)">
+                                                    <img class="category-img" src="{{order.receiptURL}}" alt="{{order.rider.name || 'Delivery Image'}}">
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="order-info">
+                            <div class="table-title">
+                                <div class="text-center-popup text-align-left padding-top-fix">
+                                    <span class="table-heading">Customer Info</span>
+                                </div>
+                            </div>
+                            <table class="table table-custom">
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-3 col-heading"><img class="order-img" src="{{order.user.profileImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{order.user.name || 'User Name'}}"></td>
+                                        <td class="col-sm-9">
+                                            <div class="div-tr">{{order.user.name || 'Name: N/A'}}</div>
+                                            <div class="div-tr">{{order.user.phoneNumber || 'Phone: N/A'}}</div>
+                                            <div class="div-tr">{{order.user.email || 'Email: N/A'}}</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

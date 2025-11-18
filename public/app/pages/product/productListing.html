@@ -1,0 +1,85 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <!--bulk upload add product btns-->
+        <div class="col-md-12">
+            <div class="buttons page-top-btn actions-btns">
+                <div class="ml-20">
+                    <a ng-click="ctg.editProductListing(item, 'add')" class="btn btn-primary detailsBtn topBtn">Add Product</a>
+                </div>
+                <div class="">
+                    <a ng-click="ctg.bulkUploadPopup()" class="btn btn-primary detailsBtn topBtn">Bulk Upload</a><br/><br/>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="Products" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+                    <table class="table table-hover table-custom" st-table="ctg.merchantProducts" st-pipe="ctg.getProductsMerchant">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span ng-if="ctg.merchantProducts.length > 0" class="text-contact showOrders1">Show Entries</span>
+                                    <select ng-if="ctg.merchantProducts.length > 0" st-search="ae" st-input-event="change" class="input-sm showOrders" ng-model="ctg.show">
+                                    <option value="">10</option>
+                                    <option value="20">20</option>
+                                    <option value="30">30</option>
+                                    <option value="40">40</option>
+                                    <option value="50">50</option>
+                                </select>
+                                    <input st-search="" ng-model="ctg.search" placeholder="Search here..." class="input-sm form-control searchText" type="search" maxlength="20" />
+                                </th>
+                            </tr>
+                            <tr ng-if="ctg.merchantProducts.length > 0" class="black-muted-bg" style="background: transparent">
+                                <th>Product Name</th>
+                                <th>Unit</th>
+                                <th>Stock</th>
+                                <th>Category</th>
+                                <th>Image</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in ctg.merchantProducts track by $index">
+                                <td>{{item.name || 'N/A'}}</td>
+                                <td>{{item.unit || 'N/A'}}</td>
+                                <td>{{item.stockAvailable || '0'}}</td>
+                                <td>{{item.category.name || 'N/A'}}</td>
+                                <td><img class="category-img" src="{{item.image[0]}}" /></td>
+                                <td>{{item.price > 0 ? item.price : 0}}</td>
+                                <td>
+                                    <span class="buttons">
+                                    <a ng-click="ctg.editProductListing(item, 'edit')" class="btn btn-primary detailsBtn gray">Edit</a><br/><br/>
+                                </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <div ng-show="ctg.noDataFound && ctg.search == ''" class="text-center no-data-found">
+                            <div>
+                                <p>You haven't created any product yet</p>
+                                <p class="last-child">Please add new product</p>
+                            </div>
+                        </div>
+                        <div ng-show="ctg.noRecordFound" class="text-center no-data-found">
+                            <div>
+                                <p class="last-child">No Record Found.</p>
+                            </div>
+                        </div>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    <div class="pages-count">Showing {{ctg.showingCurrentEntries}} to {{ctg.showingTotalEntries}} of {{ctg.totalRecords}} entries </div>
+                                </td>
+                                <td colspan="4" class="text-center">
+                                    <div st-pagination="" st-items-by-page="ctg.itemsPerPage" st-template="../app/pages/pagination.html"></div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

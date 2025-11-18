@@ -1,0 +1,52 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-offset-3 col-sm-offset-3 col-md-6 col-sm-12 col-xs-12 responsive-signup">
+            <div class="login-content signup-content">
+                <h1 class="margin-bottom"><strong>Reset your password?</strong></h1>
+
+                <div class="form-content custom-content-form">
+                    <div class="login-form">
+                        <form class="form-horizontal" name="resetForm" ng-submit="reset.resetPassword(reset.resetUser);">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <md-input-container>
+                                        <label>New Password</label>
+                                        <input type="password" id="newPassword" name="newPassword" ng-model="reset.resetUser.newPassword"
+                                               required >
+                                        <div ng-messages="resetForm.$error.required">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                    <md-input-container>
+                                        <label>Confirm Password</label>
+                                        <input type="password" id="confirmPassword" name="confirmPassword" ng-model="reset.resetUser.password"
+                                               required >
+                                        <div ng-messages="resetForm.$error.required">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                        <div ng-show="reset.showError">
+                                            <p class="error" ng-message="required">Password doest not match.</p>
+                                        </div>
+                                        <div ng-show="reset.showTokenError">
+                                            <p class="error" ng-message="required">Token not found</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-lg-12 col-sm-12">
+                                    <div class="button-wrapper">
+                                        <button ng-disabled="resetForm.$invalid" type="submit" class="btn-form-cta">Reset Password</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="button-wrapper">
+                        <a ui-sref="login" class="form-anchor">Back to Log In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
